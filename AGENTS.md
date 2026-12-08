@@ -120,7 +120,7 @@ ZIP и tar.gz имеют одинаковый корень `paperclip-ru/`. По
 ### Windows PowerShell
 
 ```powershell
-$ver = "1.0.6"
+$ver = "1.0.7"
 $asset = "paperclip-ru-$ver.zip"
 # $distDir — каталог с ZIP, SHA256SUMS и release-manifest.json
 $pattern = "^([a-fA-F0-9]{64})\s+$([regex]::Escape($asset))$"
@@ -138,7 +138,7 @@ root команда `<dest>\tools\paperclip-ru.mjs` (без второго `pape
 ### POSIX
 
 ```bash
-ver=1.0.6
+ver=1.0.7
 asset="paperclip-ru-${ver}.tar.gz"
 # $dist_dir — каталог с tar.gz, SHA256SUMS и release-manifest.json
 grep " ${asset}$" "$dist_dir/SHA256SUMS" | (cd "$dist_dir" && sha256sum -c -)
@@ -151,6 +151,10 @@ Postconditions: `apply` exit 0, `stateAfter=applied/current`, `verify.ok=true`,
 `--source-dir` / `-SourceDir` используйте для офлайн-установки, локального
 кандидата или явного выбора заранее проверенных assets. Без этого флага
 bootstrap выбирает опубликованный stable release из `data/release-config.json`.
+
+С v1.0.7 чистая установка по умолчанию включает изменение ширины панелей.
+По запросу пользователя передайте `-WithoutPanelResize` в `install.ps1` или
+`--without-panel-resize` в `install.sh`, чтобы сразу установить без этой функции.
 
 ---
 
@@ -179,13 +183,14 @@ Postconditions: `applied/current`; overlay `ui-dist/assets/paperclip-ru-overlay.
 `ui-dist/.paperclip-ru/baseline/`. Пользователю вывести итог, не требуя ручных
 команд. Сообщить: обновить страницу с очисткой кэша.
 
-Первое включение опциональных панелей: только с явным `--with-panel-resize`.
-`apply` / `reapply` без флага сохраняют ранее выбранный `panel-resize` из
-валидного манифеста; на чистой установке он выключен. Перед повторным применением
-проверяйте `details.manifest.features` и после записи сверяйте, что выбор сохранён.
-Отключение — только по запросу пользователя, с `--without-panel-resize`.
-Если обновление Paperclip удалило `ui-dist` вместе с манифестом, ранее включённый
-ресайз нужно явно передать через `--with-panel-resize` из известного контекста задачи.
+С v1.0.7 изменение ширины панелей включено по умолчанию на чистой установке.
+Обновление русификатора и `apply` / `reapply` без флага сохраняют режим из
+валидного манифеста. Перед повторным применением проверьте `details.manifest.features`
+и после записи сверьте, что выбор сохранён. По запросу пользователя переключайте
+режим флагами `--without-panel-resize` и `--with-panel-resize`.
+Если обновление Paperclip удалило `ui-dist` вместе с манифестом, передайте
+`--without-panel-resize`, когда из контекста задачи известно, что пользователь
+ранее отключил изменение ширины панелей.
 
 ---
 
@@ -228,7 +233,7 @@ Postconditions: новый baseline для новой версии; `applied/cur
 ### Windows PowerShell
 
 ```powershell
-.\scripts\update.ps1 -Version 1.0.6 -NonInteractive -Json -SourceDir $distDir -InstallDir $dest -ServerDir "<SERVER>"
+.\scripts\update.ps1 -Version 1.0.7 -NonInteractive -Json -SourceDir $distDir -InstallDir $dest -ServerDir "<SERVER>"
 ```
 
 `$distDir` — каталог с `paperclip-ru-<version>.zip` (или `.tar.gz`), `SHA256SUMS` и `release-manifest.json`. Распакованный каталог без checksum receipt отклонён.
@@ -236,8 +241,12 @@ Postconditions: новый baseline для новой версии; `applied/cur
 ### POSIX
 
 ```bash
-./scripts/update.sh --version 1.0.6 --non-interactive --json --source-dir "$dist_dir" --install-dir "$dest" --server-dir "<SERVER>"
+./scripts/update.sh --version 1.0.7 --non-interactive --json --source-dir "$dist_dir" --install-dir "$dest" --server-dir "<SERVER>"
 ```
+
+Обновление сохраняет режим панелей из действующего манифеста. Для явного
+переключения используйте `-WithPanelResize` / `-WithoutPanelResize` на Windows или
+`--with-panel-resize` / `--without-panel-resize` на POSIX.
 
 При неуспехе lifecycle автоматически восстанавливает полный snapshot инструмента
 и ui-dist, затем проверяет предыдущий CLI. `details.rollbackOk=true` подтверждает
@@ -346,7 +355,7 @@ paperclip-ru reapply [--dry-run] [--server-dir <path>] [--with-panel-resize|--wi
 paperclip-ru revert [--dry-run] [--server-dir <path>]
 paperclip-ru extract [--output <path>]
 paperclip-ru report [--output <path>]
-paperclip-ru install [--dry-run] [--release-version <ver|stable>] [--source-dir <path>] [--install-dir <path>] [--server-dir <path>]
-paperclip-ru update [--dry-run] [--release-version <ver|stable>] [--source-dir <path>] [--install-dir <path>] [--server-dir <path>]
+paperclip-ru install [--dry-run] [--release-version <ver|stable>] [--source-dir <path>] [--install-dir <path>] [--server-dir <path>] [--with-panel-resize|--without-panel-resize]
+paperclip-ru update [--dry-run] [--release-version <ver|stable>] [--source-dir <path>] [--install-dir <path>] [--server-dir <path>] [--with-panel-resize|--without-panel-resize]
 paperclip-ru uninstall [--dry-run] [--install-dir <path>] [--server-dir <path>]
 ```

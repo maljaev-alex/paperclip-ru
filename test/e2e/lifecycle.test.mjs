@@ -9,7 +9,7 @@ import { OVERLAY_FILE } from "../../tools/lib/constants.mjs";
 const AGENTS = fs.readFileSync(path.join(PROJECT_ROOT, "AGENTS.md"), "utf8").replace(/\\/g, "/");
 
 const COMMANDS = ["doctor", "status", "verify", "apply", "reapply", "revert", "extract", "report", "install", "update", "uninstall"];
-const FLAGS = ["--json", "--dry-run", "--server-dir", "--with-panel-resize"];
+const FLAGS = ["--json", "--dry-run", "--server-dir", "--with-panel-resize", "--without-panel-resize"];
 
 test("AGENTS.md ссылается на реальные команды и флаги", () => {
   for (const c of COMMANDS) assert.match(AGENTS, new RegExp(`paperclip-ru ${c}`));
@@ -45,7 +45,7 @@ test("JSON контракт содержит обязательные поля",
 
 test("browser overlay smoke: lang, placeholder, без panel hooks", async (t) => {
   const server = makeTempServer({ label: "browser" });
-  await runTool(["apply", "--json", "--server-dir", server]);
+  await runTool(["apply", "--json", "--without-panel-resize", "--server-dir", server]);
   const ui = path.join(server, "ui-dist");
   const overlay = fs.readFileSync(path.join(ui, "assets", OVERLAY_FILE), "utf8");
   assert.doesNotMatch(overlay, /pc-ru-resize-handle/);
@@ -97,7 +97,7 @@ test("browser overlay smoke: lang, placeholder, без panel hooks", async (t) =
 
 test("выключенный resize не оставляет DOM-хуков в оверлее", async () => {
   const server = makeTempServer({ label: "panels-off" });
-  await runTool(["apply", "--json", "--server-dir", server]);
+  await runTool(["apply", "--json", "--without-panel-resize", "--server-dir", server]);
   const overlay = fs.readFileSync(path.join(server, "ui-dist", "assets", OVERLAY_FILE), "utf8");
   assert.doesNotMatch(overlay, /__paperclipRuPanels/);
   await runTool(["apply", "--json", "--with-panel-resize", "--server-dir", server]);

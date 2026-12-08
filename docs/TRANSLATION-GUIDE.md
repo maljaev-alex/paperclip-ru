@@ -34,7 +34,7 @@
    `no-static`, scoped rules и plural.
 7. Выполните `npm run build`, `npm run lint`, unit, integration и e2e.
 8. Для нового bundle обновите `data/fingerprints.json`, затем пройдите
-   официальный lifecycle/browser gate в обычном режиме и с panel-resize.
+   официальный lifecycle/browser gate с включённым и выключенным panel-resize.
 9. Только после byte-identical revert обновите `data/compatibility.json` и
    подготовьте GitHub Release notes.
 

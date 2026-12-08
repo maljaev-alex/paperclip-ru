@@ -82,7 +82,7 @@ npm run test:unit
 | Словари/правила | Unit + e2e + lint |
 | Overlay/панели/AST | Unit + integration + e2e |
 | Lifecycle/архивы/scripts | Unit + полный integration + final-byte ZIP/TAR на Linux |
-| Совместимость | Official gate в обычном режиме и с panel-resize, затем byte-identical revert |
+| Совместимость | Official gate с включённым и выключенным panel-resize, затем byte-identical revert |
 | Release builder/CI | `npm run release:dry-run`, actionlint и установка из финальных архивов |
 | Только Markdown | Проверка относительных ссылок и repository-layout unit test |
 

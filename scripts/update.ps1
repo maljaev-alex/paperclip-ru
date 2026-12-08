@@ -8,6 +8,7 @@ $names = @{
   '-serverdir' = '--server-dir'; '-sourcedir' = '--source-dir'
   '-repo' = '--repo'; '-assetname' = '--asset'; '-dryrun' = '--dry-run'
   '-json' = '--json'; '-skipapply' = '--skip-apply'
+  '-withpanelresize' = '--with-panel-resize'; '-withoutpanelresize' = '--without-panel-resize'
 }
 $mapped = @()
 foreach ($argument in $args) {

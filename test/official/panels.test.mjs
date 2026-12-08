@@ -20,7 +20,7 @@ async function tryOpenRightPanel(page) {
  * and records panel reachability explicitly, so an unreachable panel is a
  * failure in the enabled mode rather than a silent pass.
  */
-test('official panel module: opt-in state, real drag when a panel is reachable', async () => {
+test('official panel module respects the selected mode and resizes a reachable panel', async () => {
   const baseUrl = process.env.PAPERCLIP_TEST_BASE_URL;
   const serverDir = process.env.PAPERCLIP_SERVER_DIR;
   assert.ok(baseUrl && serverDir, 'Official gate requires a running disposable server');

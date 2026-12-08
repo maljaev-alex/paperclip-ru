@@ -15,6 +15,6 @@
 | `lifecycle-path-alias.test.mjs` | Канонизацию путей и совместимость старого journal key. |
 | `lifecycle-rollback.test.mjs` | Возврат версии инструмента и `ui-dist` при ошибке обновления. |
 | `manifest-acceptance.test.mjs` | Строгую проверку manifest, hashes и baseline. |
-| `panel-preference.test.mjs` | Сохранение opt-in выбора ресайза между apply/reapply. |
+| `panel-preference.test.mjs` | Режим панелей по умолчанию, явное переключение и сохранение выбора между apply/reapply. |
 | `review-regressions.test.mjs` | Исправленные ранее критичные регрессии. |
 | `scripts.test.mjs` | PowerShell/Bash bootstrap-обёртки и их JSON-контракт. |

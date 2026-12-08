@@ -48,7 +48,7 @@ placeholders, aria-текст, системные сообщения UI, наз�
 Матрица: [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md).
 
 Для Paperclip **2026.1207.0** нужен русификатор **v1.0.6** или новее.
-На официальной сборке проверено по 89 уникальных маршрутов с авторизацией
+В v1.0.6 на официальной сборке проверено по 89 уникальных маршрутов с авторизацией
 в обоих режимах панелей.
 
 Для Paperclip **2026.1106.0** и **2026.1023.0** нужен русификатор **v1.0.5** или новее.
@@ -67,7 +67,7 @@ Paperclip 2026.1001.0 поддерживается начиная с v1.0.3.
 2. Проверьте checksum (см. ниже).
 3. Распакуйте архив во временный bootstrap-каталог отдельно от конечной установки.
 4. В распакованном `paperclip-ru/` выполните `npm ci --omit=dev` по lockfile.
-5. Запустите `scripts/install.ps1 -Version 1.0.6 -SourceDir <distDir> -NonInteractive -Json` (POSIX: `scripts/install.sh --version 1.0.6 --source-dir <distDir> --non-interactive --json`). Скрипт проверит архив, установит инструмент в пользовательский каталог и выполнит doctor/dry-run/apply/verify. Полный сценарий и пути: [`AGENTS.md`](AGENTS.md).
+5. Запустите `scripts/install.ps1 -Version 1.0.7 -SourceDir <distDir> -NonInteractive -Json` (POSIX: `scripts/install.sh --version 1.0.7 --source-dir <distDir> --non-interactive --json`). Скрипт проверит архив, установит инструмент в пользовательский каталог и выполнит doctor/dry-run/apply/verify. Полный сценарий и пути: [`AGENTS.md`](AGENTS.md).
 
 Self-contained artifact в v1 не поставляется. Для офлайн-установки или явного
 выбора заранее проверенных файлов передайте каталог скачанных assets через
@@ -117,7 +117,7 @@ Playwright устанавливается как dev dependency. Официал�
 | `doctor [--json]` | Node, найденный Paperclip, версия, права, baseline, manifest, совместимость |
 | `status [--json]` | Состояние перевода |
 | `verify [--json]` | Хеши, overlay/index marker, словарь, postconditions |
-| `apply [--dry-run] [--server-dir] [--with-panel-resize]` | Применить локализацию |
+| `apply [--dry-run] [--server-dir]` | Применить локализацию |
 | `reapply` | Явный сценарий после обновления Paperclip |
 | `revert [--dry-run]` | Вернуть исходные байты |
 | `extract [--output]` | Кандидаты строк |
@@ -127,9 +127,14 @@ Playwright устанавливается как dev dependency. Официал�
 | `uninstall [--install-dir]` | Проверить и удалить управляемую установку после revert |
 
 `--server-dir` важнее `PAPERCLIP_SERVER_DIR` и autodiscovery.
-`--with-panel-resize` включает **опциональный** модуль ширины панелей (на чистой
-установке выключен). Повторные `apply` / `reapply` без флага сохраняют выбор из
-манифеста. Для явного отключения используйте `--without-panel-resize`.
+С v1.0.7 изменение ширины панелей на чистой установке включено по умолчанию.
+Чтобы сразу установить русификатор без этой функции, добавьте
+`-WithoutPanelResize` в `install.ps1` или `--without-panel-resize` в `install.sh`.
+Обновление русификатора, `apply` и `reapply` без флагов сохраняют режим из
+действующего манифеста. Используйте `apply --without-panel-resize` для отключения
+и `apply --with-panel-resize` для включения. Если обновление Paperclip заменило
+`ui-dist` вместе с манифестом, для отключённого режима укажите
+`reapply --without-panel-resize`.
 
 Коды возврата: 0 успех, 1 ошибка, 2 аргументы, 3 не найден Paperclip, 4 неподдерживаемая сборка, 5 конфликт хешей, 6 права.
 
@@ -240,12 +245,12 @@ source tree.
 ## Checksum релизного архива
 
 ```powershell
-Get-FileHash .\paperclip-ru-1.0.6.zip -Algorithm SHA256
+Get-FileHash .\paperclip-ru-1.0.7.zip -Algorithm SHA256
 # сравните с строкой в SHA256SUMS
 ```
 
 ```bash
-grep " paperclip-ru-1.0.6.tar.gz$" SHA256SUMS | sha256sum -c -
+grep " paperclip-ru-1.0.7.tar.gz$" SHA256SUMS | sha256sum -c -
 ```
 
 ## Как сообщить о новой английской строке
@@ -265,7 +270,6 @@ grep " paperclip-ru-1.0.6.tar.gz$" SHA256SUMS | sha256sum -c -
 - Текст в редакторах, пользовательские заголовки и названия сохраняются; оболочка редактора переводится.
 - `/design-guide` — служебный каталог компонентов upstream, исключён из операторской матрицы.
 - Coverage нельзя оценивать по размеру `work/missing.json` (шум библиотек).
-- Изменение ширины панелей — отдельная opt-in функция.
 - Paperclip 2026.817.0 поддерживается в режиме best-effort: его исходный frontend
   обращается к отсутствующему endpoint `built-in-agents`; подробности — в матрице.
 

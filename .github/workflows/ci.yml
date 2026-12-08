@@ -136,10 +136,17 @@ jobs:
           ./scripts/uninstall.sh --non-interactive --json --install-dir "$dest" --server-dir "$srv"
 
   official-ui:
+    name: official-ui (${{ matrix.required_context }})
     strategy:
       fail-fast: false
       matrix:
-        panel: [default, enabled]
+        include:
+          # The default context first checks fresh defaults, then runs the
+          # full browser suite with panel resize explicitly disabled.
+          - required_context: default
+            panel: fresh-default-and-explicit-disabled
+          - required_context: enabled
+            panel: explicit-enabled
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -168,7 +175,7 @@ jobs:
           PAPERCLIP_TEST_DATABASE_URL: postgresql://postgres@127.0.0.1:5432/paperclip_ui_test
           PAPERCLIP_TEST_AUTHENTICATED: '1'
           PAPERCLIP_TEST_SUITE: all
-          PAPERCLIP_RU_PANEL_RESIZE: ${{ matrix.panel == 'enabled' && '1' || '0' }}
+          PAPERCLIP_RU_PANEL_RESIZE: ${{ matrix.required_context == 'default' && '0' || '1' }}
           PAPERCLIP_TEST_OUTPUT: test-results/official-${{ matrix.panel }}
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
