@@ -313,8 +313,21 @@ function overlaySource() {
       && el.lastElementChild.matches('span.text-muted-foreground');
   }
 
+  function activityVerb(value) {
+    var scoped = translate(value, 'audit-verb');
+    return scoped === value ? translate(value, 'text') : scoped;
+  }
+
   function translateAttribute(el, name, value) {
-    if (name === 'aria-label' && value === 'Подключить Local endpoint' && el.closest('[data-app-slug="local"]')) {
+    if (name === 'title' && value === 'Drop') {
+      if (el.matches('button[data-drop-change]')) return 'Отклонить изменение';
+      if (el.matches('button[data-drop-metric]')) return 'Убрать показатель';
+    }
+    if (name === 'aria-label' && el.matches('button[data-drop-metric]')) {
+      var metric = /^Drop “(.+)”$/.exec(value);
+      if (metric) return 'Убрать показатель «' + metric[1] + '»';
+    }
+    if ((name === 'aria-label' || name === 'title') && value === 'Подключить Local endpoint' && el.closest('[data-app-slug="local"]')) {
       return translate('Connect Local endpoint', 'attr');
     }
     if (name === 'aria-label' && value.startsWith('Select ') && el.matches('tbody td button[role="checkbox"]')) {
@@ -325,7 +338,7 @@ function overlaySource() {
       if (value.indexOf(prefix) !== 0) return value;
       var mapped = translate(value, 'attr');
       if (mapped !== value && mapped.indexOf(prefix) === 0) return mapped;
-      return prefix + translate(value.slice(prefix.length), 'text');
+      return prefix + activityVerb(value.slice(prefix.length));
     }
     return translate(value, 'attr');
   }
@@ -427,10 +440,26 @@ function overlaySource() {
     return false;
   }
 
+  function isStaticBreadcrumb(el) {
+    var active = el.matches('[data-slot="breadcrumb-page"][aria-current="page"]');
+    if (!active && !el.matches('a[data-slot="breadcrumb-link"][href]')) return false;
+    var current = window.location.pathname;
+    var sources = /^(\/[^/]+\/skills\/sources)(\/new)?\/?$/.exec(current);
+    if (!active && (!sources || !sources[2] || el.getAttribute('href') !== sources[1])) return false;
+    var agentTab = /^\/[^/]+\/agents\/[^/]+\/(skills|tools|api-keys|channels)\/?$/.exec(current);
+    var label = agentTab ? { skills: 'Skills', tools: 'Tools', 'api-keys': 'API Keys', channels: 'Channels' }[agentTab[1]]
+      : /^\/[^/]+\/apps\/review\/?$/.test(current) ? 'Reviews'
+      : sources ? 'Sources' : null;
+    if (!label) return false;
+    var value = el.getAttribute('title') || el.getAttribute('aria-label') || el.textContent;
+    return value === label || value === translate(label, 'attr');
+  }
+
   function userTextElement(el) {
     if (!el || el.nodeType !== 1) return false;
     if (el.closest('svg,[role="img"],.sr-only,[data-slot="badge"]')) return false;
     if (el.closest('[translate="no"], [data-testid="issue-detail-header"] h2, [data-testid="task-chat-composer-assignee"]')) return true;
+    if (isStaticBreadcrumb(el)) return false;
     // CsvPreview uses ordinary text nodes for unmodified file contents.
     if (el.matches('thead > tr > th.whitespace-nowrap.text-left[scope="col"], tbody > tr > td.whitespace-pre-wrap.align-top')) {
       var csvTable = el.closest('table');
@@ -442,10 +471,12 @@ function overlaySource() {
     if (activitySummary(el)) return false;
     // Official issue rows/cards render the user title separately from status
     // controls. Do not translate a title merely because it equals a UI label.
+    if (el.matches('[data-slot="task-row"] [data-slot="task-row-title-text"]')) return true;
     if (el.matches('.line-clamp-2.text-sm') || (el.matches('.truncate[title]') && !activitySummary(el))) return true;
     // Company switcher entries pair the user name with the company prefix.
+    if (el.matches('button[data-slot="dropdown-menu-trigger"] .truncate.font-bold.text-foreground [data-slot="cell-marquee-content"]')) return true;
     if (el.matches('[role="menuitem"] > .truncate') && el.nextElementSibling && el.nextElementSibling.matches('.font-mono')) return true;
-    if (el.matches('[role="menuitem"] .truncate[class*="organization-popover-name-line-height"]')) return true;
+    if (el.closest('[role="menuitem"] .truncate[class*="organization-popover-name-line-height"]')) return true;
     var link = el.closest('a[href]');
     var entity = /^\/[^/]+\/(?:issues|agents|projects|goals|routines|cases|chats)\/(?!all(?:\/|$)|new(?:\/|$))[^/?#]+(?:\/|$)/;
     var entityName = /^\/[^/]+\/(?:(?:issues|chats|goals|routines|cases)\/[^/?#]+|agents\/[^/?#]+(?:\/(?:dashboard|overview))?|projects\/[^/?#]+(?:\/issues)?)(?:\/)?(?:[?#].*)?$/;
@@ -455,6 +486,19 @@ function overlaySource() {
     if (link === el && entity.test(link.getAttribute('href') || '') && entityName.test(link.getAttribute('href') || '') && el.matches('.truncate')) return true;
     if (link && el !== link && entity.test(link.getAttribute('href') || '') && entityName.test(link.getAttribute('href') || '') && nameLeaf && !el.closest('button,[role="img"],svg,[data-slot="badge"]')) return true;
     var current = window.location.pathname;
+    if (/^\/[^/]+\/company\/settings\/secrets\/?$/.test(current)) {
+      // A secret or folder can be named exactly like a button. Both responsive
+      // layouts render its flat name or its path segments as ordinary spans.
+      var secretList = el.closest('[data-testid="secrets-table-view"], [data-testid="secrets-card-view"], li[data-testid^="my-secret-"]');
+      if (secretList && (el.matches('span.truncate.font-medium.text-foreground')
+          || el.closest('span.min-w-0.truncate.text-sm'))) return true;
+      if (el.matches('li[data-testid^="provider-vault-"]:not([data-testid="provider-vault-built-in"]) h3.text-sm.font-medium')) return true;
+      if (el.closest('[data-testid="secret-details"]')) {
+        if (el.matches('[data-slot="sheet-title"] > span.min-w-0.truncate, dd > span.break-all.font-mono')) return true;
+        var label = el.tagName === 'DD' && el.previousElementSibling;
+        if (label && label.tagName === 'DT' && (label.textContent === 'Description' || label.textContent === translate('Description'))) return true;
+      }
+    }
     // AuditFeed renders a human-readable verb and the raw event key separately.
     if (/^\/[^/]+\/activity\/?$/.test(current)) {
       if (el.matches('li.px-4.py-3 span.font-mono.opacity-70')) return true;
@@ -592,6 +636,24 @@ function overlaySource() {
     var translated = shareText(node, value);
     if (translated !== null) return translated;
     var parent = node.parentElement;
+    if (parent && (isPlaceholderChrome(parent) || (parent.tagName === 'P' && isPlaceholderChrome(parent.parentElement)))) {
+      var placeholder = translate(value, 'composer-placeholder');
+      if (placeholder !== value) return placeholder;
+    }
+    if (parent && parent.matches('[data-fc="card"] [data-fc="verb"]')) return translate(value, 'audit-verb');
+    if (parent && /^\/[^/]+\/apps\/plugin\//.test(window.location.pathname)
+        && parent.matches('header p.text-sm.text-muted-foreground, #plugin-connector-title, section[aria-labelledby="plugin-connector-title"] p.truncate.text-sm.text-muted-foreground')) {
+      var kind = translate(value, 'plugin-kind');
+      if (kind !== value) return kind;
+    }
+    if (parent && parent.matches('span.text-muted-foreground:last-child') && parent.parentElement && activityActorSummary(parent.parentElement)) {
+      return activityVerb(value);
+    }
+    if (parent && /^\/[^/]+\/activity\/?$/.test(window.location.pathname)
+        && parent.matches('li.px-4.py-3 > div > div.min-w-0 > div.flex.flex-wrap.items-center.text-foreground > span.text-muted-foreground:last-child')) {
+      var entity = translate(value, 'audit-entity');
+      if (entity !== value) return entity;
+    }
     if (parent && parent.matches('button[data-slot="button"],h3.break-words.text-sm.font-medium')
       && /^\/[^/]+\/issues?\/[^/]+\/?$/.test(window.location.pathname)) {
       var parts = Array.prototype.filter.call(parent.childNodes, function (child) { return child.nodeType !== 8; });
@@ -713,6 +775,8 @@ function overlaySource() {
   }
 
   function attributeAllowed(el, name) {
+    if (name === 'title' && isStaticBreadcrumb(el)) return allowed(el);
+    if (name === 'title' && el.matches('span[data-attention-type-label].truncate')) return true;
     if (name === "title" && el.matches('.truncate') && !activitySummary(el)) return false;
     if (name === "aria-label" && mcpConsentRoute() && el.matches('[data-slot="card"] input[type="radio"][name="company"]')) return false;
     if (name === "aria-label" && el.matches('[role="checkbox"][data-slot="checkbox"]') && poolPickerLabel(el)) return false;
@@ -843,6 +907,14 @@ function overlaySource() {
   window.__paperclipRu = {
     meta: META,
     translate: translate,
+    catalogTileText: function (row) {
+      // The marketplace also renders custom applications with the operator's
+      // own name and description. Only catalog rows have translatable copy.
+      if (!/^(gallery|aggregator|network|native-chat|chat):/.test(row.key)) return {};
+      var fields = { description: translate(row.description, 'text') };
+      if (row.key === 'gallery:local' && row.name === 'Local endpoint') fields.name = translate(row.name, 'text');
+      return fields;
+    },
     instructionsEqual: instructionsEqual,
     dictionarySize: Object.keys(DICT).length,
     rules: RULES.length,
@@ -1002,6 +1074,51 @@ export function patchAssistantConnectionName(code) {
 export function patchSubscriptionTokenLabels(code) {
   const pattern = /children:\[([\w$]+)\(([\w$]+)\.inputTokens\+\2\.cachedInputTokens\)," in · ",\1\(\2\.outputTokens\)," out",\2\.cachedInputTokens>0&&\(0,[\w$]+\.jsxs\)\("span",\{className:"block",children:\[\1\(\2\.cachedInputTokens\)," input cached"\]\}\)\]\}\)\}[\w$]+\([\w$]+,"SubscriptionTokenUsage"\)/g;
   return code.replace(pattern, match => match.replace('" in · "', '" вх. · "').replace('" out"', '" исх."').replace('" input cached"', '" вход. из кэша"'));
+}
+
+// The official secrets view renders two counts and an English verb as separate
+// React children. Keep the numbers live and phrase each sentence without an
+// English singular/plural branch.
+export function patchSecretCoverageCounts(code) {
+  return code
+    .replace(/children:\[([\w$]+\.configuredCount)," of ",([\w$]+)," ",\2===1\?"member has":"members have"," added their value\."\]/g,
+      'children:["Своё значение есть у ",$1," из ",$2,"."]')
+    .replace(/children:\[([\w$]+\.inactiveCount)," ",\1===1\?"value is":"values are"," turned off\."\]/g,
+      'children:["Отключённых значений — ",$1,"."]');
+}
+
+export function patchContextualLabels(code) {
+  // A task claim's lease and an execution environment's lease are distinct.
+  // The uploader's "Drop" is also distinct from dismissing a proposed change.
+  return code
+    .replace(/label:"Lease"(?=,(?:wrap:!0,)?children:\(0,[\w$]+\.jsxs?\)\("span",\{"data-testid":"issue-claim-lease")/g,
+      'label:"Удержание задачи"')
+    .replace(/children:\["Drop ",([\w$]+)\?"file":"image"," to upload"\]/g,
+      'children:["Перетащите ",$1?"файл":"изображение"," для загрузки"]')
+    .replace(/(children:([\w$]+)\.isEntryFile\?)"ROOT"(?=:`\$\{\2\.size\}b`)/g, '$1"Основной"');
+}
+
+export function patchMarketplaceTile(code) {
+  const props = /slug:([\w$]+)\.slug,name:\1\.name,description:\1\.description,(?=brandKey:\1\.brandKey,logoUrl:\1\.logoUrl,darkLogoUrl:\1\.darkLogoUrl,state:)/g;
+  const matches = [...code.matchAll(props)];
+  if (matches.length !== 1) return code;
+  const [match] = matches;
+  const row = match[1];
+  const rest = code.slice(match.index + match[0].length, match.index + 600);
+  if (!rest.includes('"/apps/tailscale"') || !rest.includes('encodeURIComponent(' + row + '.key)') || !rest.includes('"renderTile"')) return code;
+  // Preserve the row, including the values closed over by the click handlers.
+  return code.replace(props, match[0] + '...globalThis.__paperclipRu?.catalogTileText?.(' + row + '),');
+}
+
+export function patchBoardChatActors(code, exact) {
+  if (!code.includes('"BoardChat"') || !['System', 'Board', 'Unknown'].every(key => exact.has(key))) return code;
+  // FeedCard and its grouped variant build default names independently from
+  // the optional agent profile. An actual profile can have the same spelling.
+  const fallback = /[\w$]+\?\.name\?\?\(([\w$]+(?:\.latestEvent)?)\.actorType==="system"\?"System":\1\.actorType==="user"\?"Board":(?:\1\.actorId\|\|)?"Unknown"\)/g;
+  const matches = [...code.matchAll(fallback)];
+  if (matches.length !== 2 || matches.filter(m => m[1].endsWith('.latestEvent')).length !== 1) return code;
+  return code.replace(fallback, code => code.replace(/"(System|Board|Unknown)"/g, (_, key) => JSON.stringify(exact.get(key))))
+    .replace(/"data-fc":"(actor|id|title)",className:/g, '"data-fc":"$1",translate:"no",className:');
 }
 
 // AuditActor feeds Identity both API-defined user names and its own fallbacks.

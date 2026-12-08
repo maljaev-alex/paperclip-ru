@@ -1,23 +1,35 @@
 {
   "schema": "paperclip-ru-compat/v1",
-  "toolVersion": "1.0.5",
+  "toolVersion": "1.0.6",
   "toolNode": ">=20",
   "paperclipNode": ">=24.11.0",
-  "currentStable": "2026.1106.0",
-  "recentStableVersions": [
-    "2026.1106.0",
-    "2026.1023.0"
-  ],
+  "currentStable": "2026.1207.0",
   "policy": {
-    "recentStableWindowDays": 30,
-    "recentStables": "supported only after an exact official fingerprint and lifecycle/browser verification",
+    "releaseGate": "latest-stable",
     "olderStables": "experimental",
     "canaryAndCommit": "unsupported",
     "registry": "npm:@paperclipai/server",
-    "windowStart": "2026-10-19",
-    "observedOn": "2026-11-18"
+    "observedOn": "2026-12-08",
+    "currentStable": "latest stable only, after an exact official fingerprint and lifecycle/browser verification"
   },
   "releases": [
+    {
+      "version": "2026.1207.0",
+      "publishedAt": "2026-12-08T00:25:37.481Z",
+      "support": "full",
+      "verification": {
+        "source": "official-npm-package",
+        "fingerprint": "matched",
+        "lifecycle": "passed",
+        "browserModes": [
+          "translation",
+          "translation+panel-resize"
+        ],
+        "byteIdenticalRevert": true
+      },
+      "notes": "Проверено 89 маршрутов с авторизацией в каждом режиме панелей. Повторное применение идемпотентно.",
+      "tested": "2026-12-08"
+    },
     {
       "version": "2026.1106.0",
       "publishedAt": "2026-11-06T22:30:01.295Z",

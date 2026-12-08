@@ -4,17 +4,17 @@
   "sourceCommit": "07cc692062c0bd844fcdd69c7113bea2acdc2bce",
   "migratedAt": "2026-09-29",
   "lastReview": {
-    "toolVersion": "1.0.5",
-    "date": "2026-11-18",
-    "addedExactFindings": 419,
-    "scope": "Source and bundle review of UI additions, provider catalog descriptions and operator notices for Paperclip 2026.1023.0 and 2026.1106.0. Existing exact records are preserved."
+    "toolVersion": "1.0.6",
+    "date": "2026-12-08",
+    "addedExactFindings": 254,
+    "scope": "Exact source and bundle review of operator text for Paperclip 2026.1207.0. Existing records are preserved."
   },
   "note": "Exact migration of the previously accepted baseline. Raw findings remain available in lint --json; all new or changed diagnostics fail the gate.",
   "byCode": {
-    "glossary": 121,
-    "latin": 1322,
+    "glossary": 130,
+    "latin": 1504,
     "suspicious": 2,
-    "short-key": 867
+    "short-key": 930
   },
   "accepted": [
     {
@@ -13888,6 +13888,1530 @@
       "code": "short-key",
       "en": "Findings",
       "reason": "Verified GitHub review results label. Runtime only, protected from static substitution."
+    },
+    {
+      "id": "041247b0de1c338dff525a4415f9ad7ba909e5139c37ae0225811f05033bad94",
+      "code": "latin",
+      "en": " MCP server failed to start",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/task-chat/TaskChatRunHealthBanner.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: MCP-."
+    },
+    {
+      "id": "3ff426ceacfd7898a8736eec7e436fad8e70d1929db78eaeb62c671fcb952549",
+      "code": "latin",
+      "en": " MCP servers",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/task-chat/TaskChatRunHealthBanner.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: MCP-."
+    },
+    {
+      "id": "f0b869a9d1fa217a69bb8ee5d30504ed0fe181d4cbd48a5b163a7f98b10b3331",
+      "code": "latin",
+      "en": " The sign-in stays valid at Google until you remove it in your Google account's third-party connections. Removing it there also signs this Google account out of Antigravity everywhere.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/googleAccessRemoval.ts. Retains product, provider, external console or command names in translated operator text: Google., Antigravity."
+    },
+    {
+      "id": "c5898f892cca3afa6dc8b057841c47520186ea164633d17694a7156ef6ba9dcd",
+      "code": "latin",
+      "en": " This dedicated connection takes precedence over the responsible person's GitHub.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: AgentDetailPage. Retains product, provider, external console or command names in translated operator text: GitHub-."
+    },
+    {
+      "id": "506ed6f031513c8d8db504d6df07ae6ee2954767774e8a0b537cf800d9818449",
+      "code": "short-key",
+      "en": " With ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/lib/responsibility-views.ts. Fragment before the person or agent in the responsibility timing summary."
+    },
+    {
+      "id": "302595cd90f87a7ba762edce646fad420c44f6ea52e03e8cf573152217228561",
+      "code": "short-key",
+      "en": " Your ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/ai-connections/useAiConnectionDefaults.ts. Possessive prefix in the provider account label."
+    },
+    {
+      "id": "68fcf6e5170ac85d122aeb6d645edb9b55c00322ebe3d954335db3e97056f886",
+      "code": "latin",
+      "en": " and tells you the role ARN to paste under Or do it by hand.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: ARN."
+    },
+    {
+      "id": "49902c193cd65a2b87361770a7ed37e70bbe2ca4dfb7e2307cf5713136b857a8",
+      "code": "latin",
+      "en": " but couldn't end its access at Google. You can remove Paperclip from your Google account's third-party connections.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/googleAccessRemoval.ts. Retains product, provider, external console or command names in translated operator text: Google.."
+    },
+    {
+      "id": "5fd336d731061874c5ab5ad5bbad802b2809d08f1e500a475b84e4116340a7c5",
+      "code": "short-key",
+      "en": " only",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/ConnectionIntentInteractionBody.tsx. Trailing qualifier in the connection access scope sentence."
+    },
+    {
+      "id": "2a9fef2e5e29576bac7bfcd359d50290e1e630f0f5698eaa457854fc4d1f9267",
+      "code": "short-key",
+      "en": " proposes",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/responsibilities/BarModule.tsx. Verb fragment following the actor in the proposed criterion card."
+    },
+    {
+      "id": "bc787394e67786914495a18eb8f6b7459be34b9a4dd6fe2e31b46f60f1bbf322",
+      "code": "short-key",
+      "en": " ran",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/task-chat/governance-presentation.ts. Past-tense verb in the governed task-chat run summary."
+    },
+    {
+      "id": "fecb6936352d1a90a87530a62e37807420c2e70728334f750aab5cd90f005827",
+      "code": "short-key",
+      "en": " still ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/secrets/MyUserSecretsTab.tsx. Adverb inside the secrets access sentence."
+    },
+    {
+      "id": "7cc6263d39a939c0e86ffa918a8960d85a02d39845677eb1428a56dd618599a8",
+      "code": "latin",
+      "en": " to choose machines from your tailnet.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/CompanyEnvironments.tsx. Retains product, provider, external console or command names in translated operator text: Tailscale.."
+    },
+    {
+      "id": "46bf90e6c0760b5db37c2c73f6495a62d56e6c64abf01f44d26574e22826c528",
+      "code": "short-key",
+      "en": " wants ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/secrets/ProposalsTab.tsx. Verb fragment following the agent in the secret proposal sentence."
+    },
+    {
+      "id": "700a19c5ea9950b91a2b4bece27e8b376fcbdeaf636a945096ea86b06ce411de",
+      "code": "latin",
+      "en": ", replacing ACCOUNT_ID with your AWS account ID. The CLI commands do either.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: ACCOUNT_ID, AWS.."
+    },
+    {
+      "id": "d41cf5e81d0f3157b76c54d9b41d7adc43da8e7dbda82dd1eade951eec9c18da",
+      "code": "latin",
+      "en": "A Git operation was still in progress when Paperclip saved the files. Finish or abort it, then use Retry to save them and finish the task.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/WorkspaceExportRecovery.tsx. Retains product, provider, external console or command names in translated operator text: Git.."
+    },
+    {
+      "id": "b0d54d16fa898a15259916a5dd7032d257adec8e7303209da84b45f5334329ff",
+      "code": "latin",
+      "en": "A custom or self-hosted MCP server.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/apps/Browse.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: MCP-."
+    },
+    {
+      "id": "2e4d1aab7dc666e1e7f851b10cdb32e6f0e9c870ed4fc059ae4e2f3ae895356e",
+      "code": "short-key",
+      "en": "Accounts ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/apps/Browse.tsx. Account group heading in the Plugins catalog."
+    },
+    {
+      "id": "90754c45036843b0a182d7bdc3924996d060e6b24b14a469ca066b5f140646bf",
+      "code": "latin",
+      "en": "Add OpenAI Dot as a standalone agent choice with its own experimental opt-in. Requires an authenticated instance with a public HTTPS URL.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/shared/src/feature-catalog.ts. Retains exact technical terms, product names or configuration literals required by the instruction: Dot, HTTPS-."
+    },
+    {
+      "id": "f9ead6c8b62daea4a13460a339c24dfd3a9f0d44270cfc516e8dadcb1f0fa0da",
+      "code": "latin",
+      "en": "Add an OpenID Connect identity provider with the provider URL and audience below, unless the account already has one for it.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: OpenID."
+    },
+    {
+      "id": "b34743efab2278044243bc6291a5a8ccdde85768771932d671a42a9cdbd34a06",
+      "code": "short-key",
+      "en": "Adjust",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/responsibilities/ProposedResponsibilitiesReview.tsx. Button that revises a proposed responsibility."
+    },
+    {
+      "id": "02a6d6eee1620c53778ae6df5a63a21241e258079a13cefa50b140b2304791e8",
+      "code": "short-key",
+      "en": "Adjust ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/responsibilities/ProposedResponsibilitiesReview.tsx. Accessible-name prefix for the button that revises a specific proposal."
+    },
+    {
+      "id": "6ca207c3ffde2e25976fc7fe7a649f97e018ae331836aec914c883df61cec06b",
+      "code": "latin",
+      "en": "After signing in to Antigravity, copy the authorization code or full callback URL from your browser and paste it below.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/AdapterLoginChrome.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: Antigravity."
+    },
+    {
+      "id": "e2b40f940ae9e645662f439c8cf66d56434a2c635980e043c302bd66cffdd746",
+      "code": "latin",
+      "en": "After signing in to Antigravity, copy the authorization code shown on the page and paste it below.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/AdapterLoginChrome.tsx. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "851ed81abf2a9efa0084e9f999ee30f0f699e97600cfd683f6afe3f962b31909",
+      "code": "latin",
+      "en": "Allow this project’s workspace provider to use your GitHub Connector for repository provisioning and maintenance until revoked. This shares the Connector credential with the provider using its existing GitHub permissions. Project repository editors can add repositories covered by this connection. Manage repository access in the GitHub connection. Task runs continue to use their own identity.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/ProjectGitAuthorization.tsx. Retains product, provider, external console or command names in translated operator text: Connector, Connector."
+    },
+    {
+      "id": "3212cfc599d9c4062821a06645879b5288cc36d14488e00d932f5e21146615ef",
+      "code": "latin",
+      "en": "Antigravity account",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/ai-connections/model.ts. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "6ece9131429f2e96aeb28ade9b581dc32a93cbd70e9186b97eabad7d039bc63e",
+      "code": "latin",
+      "en": "Antigravity authorization code",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/AdapterLoginChrome.tsx. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "67c073d314a3f87d8cdf88a4041a0dc89e29f097972cbc6257b34b5a474b29dd",
+      "code": "latin",
+      "en": "Antigravity authorization code or callback URL",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/AdapterLoginChrome.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: Antigravity."
+    },
+    {
+      "id": "9c542f8cdfd45f8633a0adfe7acc833e6c43fe58c6d11d714f8f6cf71d4ab4e9",
+      "code": "latin",
+      "en": "Antigravity sign-in",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: index. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "2546b993b0ad092475e836c9ef9dfee3e754f5092c34ce492c04e4723f5f330e",
+      "code": "latin",
+      "en": "Antigravity sign-in or Gemini API key",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/ai-connections/AiProviderSetup.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: Antigravity."
+    },
+    {
+      "id": "edf3e0ca416dd66205f170e84b188f1243c8debefdec1ea8ae1f5708433cb0e7",
+      "code": "latin",
+      "en": "Antigravity through Paperclip Runner",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/adapters/adapter-display-registry.ts. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "f19fcb825d840013ed59a1413ea2da1c4b5d511535a293d0e7bdc570098be2e2",
+      "code": "latin",
+      "en": "Applies to apps that support MCP Tasks. Turning this off stops new tasks; apps then answer as before.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/InstanceExperimentalSettings.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: Tasks.."
+    },
+    {
+      "id": "a3e18414f00f0e0677cdfb14657270e84241d06084ba956bb25eea4c20b3b022",
+      "code": "latin",
+      "en": "Approve the connection in Tailscale. This page will update when you finish.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/apps/TailscaleDeviceSignIn.tsx. Retains product, provider, external console or command names in translated operator text: Tailscale.."
+    },
+    {
+      "id": "393b29ebe8be859c9655786245a5f08f860721babddd9611fed47fdf0d7b661e",
+      "code": "short-key",
+      "en": "Area",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/responsibilities/AddResponsibilityDialog.tsx. Field naming the area of a responsibility."
+    },
+    {
+      "id": "9871682278cf37e5e958e14e4adaeeaecaa2ac0c2a507268ed0855d6f0320dc8",
+      "code": "short-key",
+      "en": "Areas",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/responsibilities/DashboardAgentStatus.tsx. Plural heading for responsibility areas."
+    },
+    {
+      "id": "015fdf9b6f63d63f3ac08a5b4018681eff3cfb49e3362b9131acb2aa18d43477",
+      "code": "latin",
+      "en": "Asked the Google Antigravity agent to run a swarm.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/antigravity-swarm.ts. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "df255b1aa2ff027bd71410ec537b2496c563109becedb398ea0d33b76ecae075",
+      "code": "latin",
+      "en": "Attach AWSMCPSignInOAuthAccessPolicy and the permissions agents should have, then paste the role ARN below.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: AWSMCPSignInOAuthAccessPolicy, ARN."
+    },
+    {
+      "id": "8f926dffebe44d94bbde6238d605ed570802641d534628f8fb0378f2c2b98681",
+      "code": "short-key",
+      "en": "Attempt",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/paperclip-runner/src/provider-events.ts. Numbered retry attempt in runner diagnostic chips."
+    },
+    {
+      "id": "802c8706c6fd897f14c9719ef72fe38dfe36670ceb7a7255e5020fddf9874373",
+      "code": "short-key",
+      "en": "Audience",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. AWS OpenID Connect audience field."
+    },
+    {
+      "id": "065a8129b1ccfac5312ac3662580a39bd11ef18b354c7314937e9c1137ba8fe0",
+      "code": "short-key",
+      "en": "Bar",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/task-chat/TaskChatCompactInteractionCard.tsx. Name of the measurement criterion in the compact responsibility card."
+    },
+    {
+      "id": "6c804978504f8496b04c5e168d77121b6764884c994e7045ab86af1e5727abbf",
+      "code": "short-key",
+      "en": "Behind",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/responsibilities/ResponsibilityBarCard.tsx. Status when a responsibility is behind its criterion."
+    },
+    {
+      "id": "17817ae70146cc5b3d6be940447470892a28090ad4de450ee0ec71e6dd15a663",
+      "code": "latin",
+      "en": "CEO agents and agents that can create agents also have task assignment authority. Set canAssignTasks to true.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/lib/agent-configuration/save.ts. Retains product, provider, external console or command names in translated operator text: canAssignTasks, true.."
+    },
+    {
+      "id": "060d9205fec32907b7565a4bf62eb0aca8f76a21fecfc05a0cfe14f9a1155d6c",
+      "code": "short-key",
+      "en": "Channel",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/paperclip-runner/src/drivers/acpx/antigravity-activity.ts. Agent activity channel label."
+    },
+    {
+      "id": "0cb12119ff77fae4d1deb4c481666dcf96d00e9e758bc6d216d6d9f9cdeac0cc",
+      "code": "short-key",
+      "en": "Channel ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/paperclip-runner/src/drivers/acpx/antigravity-activity.ts. Prefix before a channel name in an agent activity description."
+    },
+    {
+      "id": "b54a27b2ea16562991a9a648e5c229b01bc383170cccaf9370e85d7ec9469bba",
+      "code": "latin",
+      "en": "ChatGPT workspace",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/ai-connections/AiConnectionAccountDetails.tsx. Retains product, provider, external console or command names in translated operator text: ChatGPT."
+    },
+    {
+      "id": "2e8fb9ee8259231df375563ac391cf091a78837ab8de94fda4fa42410325dd4f",
+      "code": "latin",
+      "en": "Check that you copied the full sk-ant-… key and that it hasn’t been revoked.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/lib/onboarding-login-helpers.ts. Retains product, provider, external console or command names in translated operator text: sk-ant-."
+    },
+    {
+      "id": "edfb5d437d9d60c2ae457d5991fdd686531ff846b6949126ccb89d968153640d",
+      "code": "latin",
+      "en": "Check that you copied the full sk-… key, that it hasn’t been revoked, and that project keys have models access.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/lib/onboarding-login-helpers.ts. Retains product, provider, external console or command names in translated operator text: sk-."
+    },
+    {
+      "id": "1d2aa6859cdd2222b6301eddc2f4e38011cfeb2b066f5b1fcf90e84b7ce8a09d",
+      "code": "latin",
+      "en": "Choose how Paperclip reaches this SSH server.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/CompanyEnvironments.tsx. Retains product, provider, external console or command names in translated operator text: SSH-."
+    },
+    {
+      "id": "dc0fbfce416c4b8a94048211bef336004d9d29f2fad6f919a67de4282f3fe14f",
+      "code": "latin",
+      "en": "Choose or enter an exact Google Antigravity model ID.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/new-agent/NewAgentSetup.tsx. Retains product, provider, external console or command names in translated operator text: Antigravity.."
+    },
+    {
+      "id": "85be9a6c691542db6ecb34b791a8eb4c0aa6fa967d77061999baedaf0c90bee0",
+      "code": "short-key",
+      "en": "Claimed",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/issue-properties/structured-task-rows.tsx. Task lifecycle status when execution is claimed."
+    },
+    {
+      "id": "dff7bdc2166dd0029af9ab99e8e2a70679d8fbd9f4bbbb03032508a34862ec94",
+      "code": "latin",
+      "en": "CloudFormation template:",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains product, provider, external console or command names in translated operator text: CloudFormation."
+    },
+    {
+      "id": "5786ec7c3aa778a8270875922b59c0db78d9e4789d1be51e9ec64eced751ed06",
+      "code": "latin",
+      "en": "Command/Ctrl+Enter to Submit",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/shared/src/feature-catalog.ts. Retains product, provider, external console or command names in translated operator text: Command, Ctrl+Enter."
+    },
+    {
+      "id": "f002f2b5756bb670eebd55811055aa8446e3f68a5b76d554cbc46e1e5bbd6958",
+      "code": "short-key",
+      "en": "Commerce",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/apps/PluginMarketplace.tsx. Commerce category label in the Plugins marketplace."
+    },
+    {
+      "id": "41a7d01cd46f80171442bb07b462839ca7f0b4c1941db8fa769aa6ba24a4a878",
+      "code": "latin",
+      "en": "Configuration must contain only JSON-compatible values (no NaN or infinity).",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/lib/agent-configuration-yaml.ts. Retains product, provider, external console or command names in translated operator text: NaN."
+    },
+    {
+      "id": "5ecc3c777023b2a1c70599645d2be37f7b09af5cf25fbc6e53b8bc3d32688f6a",
+      "code": "latin",
+      "en": "Connect 1Password",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: index. Retains product, provider, external console or command names in translated operator text: Password."
+    },
+    {
+      "id": "89962cf722c0b263f1a968f5c68b0409019ba5463a2692db6370a706098e35f4",
+      "code": "latin",
+      "en": "Connect AWS Secrets Manager",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/Secrets.tsx. Retains product, provider, external console or command names in translated operator text: Secrets, Manager."
+    },
+    {
+      "id": "7b27dd74f90b7e2df42da2141369fd0ec616042d5cbe50bc70110e573f2fcef9",
+      "code": "latin",
+      "en": "Connect Antigravity accounts or Gemini API keys for your agents.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/catalog. Retains exact technical terms, product names or configuration literals required by the instruction: Antigravity."
+    },
+    {
+      "id": "c92f649bb2e4cb238f18bf48773ae4f094ae049af62de975f713613deab6a811",
+      "code": "latin",
+      "en": "Connect an existing Grok Bot as an experimental Paperclip agent. Requires Paperclip Runner and an authenticated public HTTPS instance. Provider spending is not reported.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/shared/src/feature-catalog.ts. Retains product, provider, external console or command names in translated operator text: HTTPS-."
+    },
+    {
+      "id": "87e8b1e95c91c1caa5ae0fcd2f17494abc8c95773142f5a69e5d0206fda778ac",
+      "code": "latin",
+      "en": "Connect to Claude with Anthropic.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/catalog. Retains product, provider, external console or command names in translated operator text: Anthropic.."
+    },
+    {
+      "id": "4d9da5d160a9a2a388ee46f2689398846c13398677154b24b9768b01f7e5d412",
+      "code": "latin",
+      "en": "Connect your GitHub account and install the Connector for this company to authorize it.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/ProjectGitAuthorization.tsx. Retains product, provider, external console or command names in translated operator text: Connector."
+    },
+    {
+      "id": "c06d2291c07982d626ff814c19ee4d5b60e3f5c30d90a20f959a62acc528ff9d",
+      "code": "latin",
+      "en": "Create Supabase projects, deploy Edge Functions, manage databases, and configure application authentication and APIs.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/catalog. Retains product, provider, external console or command names in translated operator text: Edge, Functions."
+    },
+    {
+      "id": "bbf638fba06ea80118d20405afc125e7247a501e9c55e2c91e3fffe10980a726",
+      "code": "latin",
+      "en": "Create the role with CloudFormation",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains product, provider, external console or command names in translated operator text: CloudFormation."
+    },
+    {
+      "id": "f8ae0cf3117311b083c91e99a86a2f4ddf6d00728de5447c54cd5f51012f0666",
+      "code": "latin",
+      "en": "Create the task first, then send /swarm in a comment on it.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/task-chat/TaskChatComposer.tsx. Retains product, provider, external console or command names in translated operator text: swarm."
+    },
+    {
+      "id": "e07799bea4b665b7d7f0ccd5e0dcb2bcee0df51985d88ae5c3764722a8c5983c",
+      "code": "latin",
+      "en": "Creates an isolated boxd machine for each run. With reuse on, the machine is suspended after a run and resumed with its disk, memory and processes for the next run.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/plugins/sandbox-providers/boxd/src/manifest.ts. Retains product, provider, external console or command names in translated operator text: boxd.."
+    },
+    {
+      "id": "6b780799e4c51c2ba3cb518cdef86cbc64156156318c5694f21bb09664a0f4e2",
+      "code": "short-key",
+      "en": "Data",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/apps/PluginMarketplace.tsx. Data category label in the Plugins marketplace."
+    },
+    {
+      "id": "d95eb1374e98155db919b47548e27f2d23a79b8251d32dc259950fad6204d684",
+      "code": "latin",
+      "en": "Delete Edge Function",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/connectors/supabase/index.ts. Retains product, provider, external console or command names in translated operator text: Edge, Function."
+    },
+    {
+      "id": "abc60154a0fb638858fe0d889c06080fe40b36e5e27b6cb54d3e9fe29244651d",
+      "code": "latin",
+      "en": "Deploy Edge Function",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/connectors/supabase/index.ts. Retains product, provider, external console or command names in translated operator text: Edge, Function."
+    },
+    {
+      "id": "444746664fad7451a15d55286a91617802cfc2abee5b9047d3c0bb30f432d439",
+      "code": "latin",
+      "en": "Deploy Edge Function source files and secrets, and configure Auth redirect URLs, signup settings, and Data API schemas for an existing project.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/catalog. Retains exact technical terms, product names or configuration literals required by the instruction: Edge, Functions, Auth, Data."
+    },
+    {
+      "id": "9bd96dfbd6137fb90ff7b5d9869128ab393a074c4a6cc8d6c3045229dd735709",
+      "code": "short-key",
+      "en": "Docs",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/apps/PluginPageSections.tsx. Link to a plugin's documentation on its information page."
+    },
+    {
+      "id": "916193df2f0408c94862c73de0c2c75acc2a8bf84fff6a77ee94ac683d6da858",
+      "code": "latin",
+      "en": "Dot configuration needs attention",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/recovery/stranded-notice.ts. Retains product, provider, external console or command names in translated operator text: Dot."
+    },
+    {
+      "id": "9fb939e7a7415636d4b5b84a7c8bbc22fac88330760edb4ef50e2d38ac3be80c",
+      "code": "latin",
+      "en": "Dot connection needs pairing",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/recovery/stranded-notice.ts. Retains product, provider, external console or command names in translated operator text: Dot."
+    },
+    {
+      "id": "1e75a6a6ffcdf2f974f4fb8c010536b6729db6318553686b0c87c8a50a16679a",
+      "code": "latin",
+      "en": "Dot event subscription expired",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/recovery/stranded-notice.ts. Retains product, provider, external console or command names in translated operator text: Dot."
+    },
+    {
+      "id": "366a4bb94a212e4e1b4fd36e86127f08d92234028bee58b58266e903d3e1974d",
+      "code": "short-key",
+      "en": "Due ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/responsibilities/LooseWorkSection.tsx. Due-date prefix for a responsibility's pending work."
+    },
+    {
+      "id": "a7745751584368a4b5124a358daa3da46db69414a30ccd28503f926cefbb9330",
+      "code": "latin",
+      "en": "Durable app actions (MCP Tasks)",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/shared/src/feature-catalog.ts. Retains exact technical terms, product names or configuration literals required by the instruction: Tasks."
+    },
+    {
+      "id": "dc989628a3e59528c0eef04be9847e9f6da2bb1d1350b1df8891c93722946a4a",
+      "code": "latin",
+      "en": "Enable Grok Bot and Paperclip Runner on an authenticated public HTTPS instance.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/GrokBotConnection.tsx. Retains product, provider, external console or command names in translated operator text: HTTPS-."
+    },
+    {
+      "id": "b8c9d61b4c9086041baa21a3ca27cc60860f5eb830b21987240c549d9cca3376",
+      "code": "latin",
+      "en": "Enable OpenAI Dot in experimental settings.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/routes/agents.ts. Retains product, provider, external console or command names in translated operator text: Dot."
+    },
+    {
+      "id": "a141aeefe38fe7052bbe2f5a5af1dc0e365042c627840b14084fc9f69beafb3e",
+      "code": "latin",
+      "en": "Enter KIMI_API_KEY or select an organization secret.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/new-agent/NewAgentSetup.tsx. Retains product, provider, external console or command names in translated operator text: KIMI_API_KEY."
+    },
+    {
+      "id": "3f81a0c86b2dab0533d18f47c4727fb2fc2afaf08573d673256177bee5b3eab2",
+      "code": "latin",
+      "en": "Enter an AWS region first.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/Secrets.tsx. Retains product, provider, external console or command names in translated operator text: AWS.."
+    },
+    {
+      "id": "14c47e484bb93030a3a1c7222f514e8460040242935fdd99e3bf29981232a5da",
+      "code": "latin",
+      "en": "Enter the AWS region, such as us-east-1.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/Secrets.tsx. Retains product, provider, external console or command names in translated operator text: us-east-1.."
+    },
+    {
+      "id": "17a68616a0e0eccbfaf62221d24cb75572de98949980cc9c10ac7fa49f790809",
+      "code": "latin",
+      "en": "Enter the exact Kimi model ID.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/new-agent/NewAgentSetup.tsx. Retains product, provider, external console or command names in translated operator text: Kimi.."
+    },
+    {
+      "id": "ea04500017142ac57b06d0c5ef935d383b9690bb87610296c867ef8888418d96",
+      "code": "latin",
+      "en": "Event subscriptions last up to 24 hours. Ask the Dot to subscribe again to paperclip.dot.mailbox_updated. You do not need to pair it again.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/DotRunnerConnection.tsx. Retains product, provider, external console or command names in translated operator text: Dot, paperclip.dot.mailbox_updated.."
+    },
+    {
+      "id": "302c8000b2de4b0ac0db58dc3e8f674cf5b0601dd3dd8ff317e78af453e9c808",
+      "code": "latin",
+      "en": "Experimental. Cursor hosts this agent’s execution environment. A Paperclip computer is not required. Cursor manages cloud command permissions; the effective model is not acknowledged.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/new-agent/NewAgentSetup.tsx. Retains product, provider, external console or command names in translated operator text: Cursor.."
+    },
+    {
+      "id": "77ebbec7b2ea999a7c316cc3093081d61f6a973a35d665631934d372341893ab",
+      "code": "latin",
+      "en": "Experimental. Cursor hosts this agent’s execution environment. A Paperclip computer is not required. Cursor manages command permissions; effective model identity is unavailable. Agent environment settings support only CURSOR_API_KEY. Configure hosted secrets in your Cursor Cloud environment.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/adapters/codex-local/config-fields.tsx. Retains product, provider, external console or command names in translated operator text: Cursor., CURSOR_API_KEY., Cursor.."
+    },
+    {
+      "id": "262f7ff69c084e205c3fd72bed50d6c1a4c5e94f9ab6b273a2039191a2980bcd",
+      "code": "latin",
+      "en": "External instructions require an absolute rootPath.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/lib/agent-configuration/save.ts. Retains product, provider, external console or command names in translated operator text: rootPath.."
+    },
+    {
+      "id": "e781928d930c28c0d601278135ea6a9341ca9980db38c4127f94d3dad40cf4f8",
+      "code": "latin",
+      "en": "Fetched on demand via the run-bound agent API. Not injected as a $NAME environment variable.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/lib/secret-delivery.ts. Retains exact technical terms, product names or configuration literals required by the instruction: NAME."
+    },
+    {
+      "id": "77bf6309de00f75285f809b88ad53b5168d61b2d0ea163f24d367e334400a042",
+      "code": "latin",
+      "en": "Finish signing in in the Antigravity browser window, then return here.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/AdapterLoginChrome.tsx. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "affc2eb164522698f38a2c6cdfc4c04df482a134926a96caac913e6acbbbfe69",
+      "code": "latin",
+      "en": "Finish signing in in the Antigravity browser window, then return here. If your browser is on another machine and the ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/AdapterLoginChrome.tsx. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "45a9bac21887772d9776f70c5d740276775c9f434cab05901182d0e91fa10891",
+      "code": "latin",
+      "en": "For example: no codex or claude process for this task is running on the server host.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/ExecutionBlockerNotice.tsx. Retains product, provider, external console or command names in translated operator text: codex, claude.."
+    },
+    {
+      "id": "d2e4f47d3a676b0634839cdaa5707b2cd2ba90d6d8d06d03464d457d152e955c",
+      "code": "latin",
+      "en": "Get Auth configuration",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/connectors/supabase/index.ts. Retains product, provider, external console or command names in translated operator text: Auth."
+    },
+    {
+      "id": "aef873fd1a601b03c31442ccb6db4d90fb83d7ad7007ac02d89599d9748601ad",
+      "code": "latin",
+      "en": "Get Data API configuration",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/connectors/supabase/index.ts. Retains exact technical terms, product names or configuration literals required by the instruction: Data."
+    },
+    {
+      "id": "e33455ee1b245554ca3b8ca14e31e48fa457c1e2c8f7b69bd2b7052aa7535216",
+      "code": "latin",
+      "en": "Get Edge Function",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/connectors/supabase/index.ts. Retains product, provider, external console or command names in translated operator text: Edge, Function."
+    },
+    {
+      "id": "25273945a141a37b7e7cb8b87ce3307987d840e212f23524859144b4906a22e4",
+      "code": "latin",
+      "en": "GitHub App installation suspended",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/IssueThreadInteractionCard.tsx. Retains product, provider, external console or command names in translated operator text: App."
+    },
+    {
+      "id": "629507ec0d22e3852964e6d07c35ed4dd4045de5f6b7028bfca120c113e81bdd",
+      "code": "latin",
+      "en": "Give agents Slack tools through Slack's hosted MCP server. Slack requires an OAuth app you create in Slack app settings.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/catalog. Retains exact technical terms, product names or configuration literals required by the instruction: MCP-, OAuth-."
+    },
+    {
+      "id": "c9eaf8e52b9bced014e6a7cfd047583cf3156925f5bbd9edec6ec24776af3f53",
+      "code": "latin",
+      "en": "Give this prompt to an agent on a computer signed in to your AWS account.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains product, provider, external console or command names in translated operator text: AWS.."
+    },
+    {
+      "id": "daaeea1782334dd6790faf3b7a120751bd77f9374d3eb5047d37435e5d894db9",
+      "code": "latin",
+      "en": "Google AI Studio API keys",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/lib/onboarding-login-helpers.ts. Retains exact technical terms, product names or configuration literals required by the instruction: AI, Studio."
+    },
+    {
+      "id": "8aad5161d4271eb1e5e1205cb95ae1b9f4a55cd5754611a934ea8b0fe2b489ed",
+      "code": "latin",
+      "en": "Google Antigravity candidate is enabled for testing on this instance.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/new-agent/NewAgentSetup.tsx. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "b4fb2bcd418ed8bfc128549cdeca34a6a92ede2869280b88198ebeca98bb7f60",
+      "code": "latin",
+      "en": "Google Antigravity is not available yet. You can connect your Google account and review settings. This agent cannot finish setup or run tasks yet. Model and connection settings are not saved to this agent yet.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/new-agent/NewAgentSetup.tsx. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "09b51069b17fe792731c28a9dccc12a3078451efca4ccb77f61dd2e9eed72f87",
+      "code": "latin",
+      "en": "Google Antigravity runs one turn at a time. Turn off warm sessions for this agent.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/native-runtime/antigravity-connection-policy.ts. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "75cab0436470f575b0a8ca0ec343ef4e539232637581bdd011a3b4a67ff24c42",
+      "code": "latin",
+      "en": "Google Antigravity runs only on the Paperclip host for now. Choose the Paperclip host as this agent's environment.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/native-runtime/antigravity-connection-policy.ts. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "86bcf9f2c89841fa51cf19a4b0e4e8914b2a87e96e03b0632a79e0c887a73b7c",
+      "code": "latin",
+      "en": "Google Antigravity swarm",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/shared/src/feature-catalog.ts. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "515757f209832c81ad23a9405fc0d916d3b2752f5323846507f3d64b61ea784b",
+      "code": "latin",
+      "en": "Google Antigravity verified the selected connection and exact model. No model prompt was sent.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/antigravity-connection-probe.ts. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "834153583386a5564acc2d9fc831323e33fc4c7d1cf7cfcc2c2818ec26bd0d09",
+      "code": "glossary",
+      "en": "Google Workspace connector (Paperclip)",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/shared/src/feature-catalog.ts. Google Workspace is a product name; workspace is not a Paperclip workspace in this provider label."
+    },
+    {
+      "id": "0d1ca191cf9a19823a50de937c663d17fe14ab54d6c9b08cef4597b7a17ccc74",
+      "code": "latin",
+      "en": "Google sign-in for Google Antigravity works only on the Paperclip host. To run this agent in a cloud environment, connect a Google API key instead.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/native-runtime/antigravity-connection-policy.ts. Retains exact technical terms, product names or configuration literals required by the instruction: Antigravity."
+    },
+    {
+      "id": "bb83112b78ac6bc885d60b8114ea0a23f52c791c867d0a5ee530614385cbc45a",
+      "code": "short-key",
+      "en": "How",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/responsibilities/ResponsibilityDelegateDialog.tsx. Delegation method field heading on a responsibility."
+    },
+    {
+      "id": "17da873ec905e63649053980221357aecc976132427866eaa83e294c4eec80bb",
+      "code": "short-key",
+      "en": "How ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/responsibilities/ResponsibilityDelegateDialog.tsx. Delegation method prefix, with the source's trailing space."
+    },
+    {
+      "id": "e9cc0698a0125be64f11d238cf789a7688505b52a7bc8983b8184f5631e2b77f",
+      "code": "latin",
+      "en": "How to place and handle phone calls with Speko.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/apps/PluginSkills.tsx. Retains product, provider, external console or command names in translated operator text: Speko.."
+    },
+    {
+      "id": "d24ae2e7b3377cf3ac034a46b02f8677372bab997bf934e54d70a141db6d0576",
+      "code": "latin",
+      "en": "If this AWS account already has an identity provider for this Paperclip address, set CreateIdentityProvider to false. On the last page, tick the box that acknowledges the stack creates IAM resources.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains product, provider, external console or command names in translated operator text: CreateIdentityProvider, false., IAM.."
+    },
+    {
+      "id": "7b6de621ac55cadb5a102a0c5ae4f41c742612c3c533a21686d7513edeb357c5",
+      "code": "latin",
+      "en": "In the sending app, add a webhook using this URL, POST method and JSON body, then save it.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/routine-triggers/webhook-instructions.ts. Retains exact technical terms, product names or configuration literals required by the instruction: POST."
+    },
+    {
+      "id": "f9109784ac514fcdf9784f0b619b7c4c7b0f95c9205868ea27c3bda49aa4a970",
+      "code": "short-key",
+      "en": "Keep",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/responsibilities/BarModule.tsx. Button retaining a supporting metric in a proposed change."
+    },
+    {
+      "id": "13cb171e386a805aaa4629aa1a74f97fd3ff8d15fe57ab41589322100a15cd98",
+      "code": "latin",
+      "en": "Keep the defaults: AccessPolicyArn is ReadOnlyAccess, matching this read-only connection.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains product, provider, external console or command names in translated operator text: AccessPolicyArn, ReadOnlyAccess."
+    },
+    {
+      "id": "7ef226f8ee3d3e19b79c1cdd6e2c45bf984ecf93ba9b84c3b64fcd0f0186fc30",
+      "code": "latin",
+      "en": "Keys starting with 'paperclip.' are reserved.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/issue-properties/structured-task-rows.tsx. Retains product, provider, external console or command names in translated operator text: paperclip.."
+    },
+    {
+      "id": "2e9eac52934cdb90918b84e03249a68f0068dec4b6e3685d0f42e7474c3ca240",
+      "code": "latin",
+      "en": "Kimi Code through Paperclip Runner",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/adapters/adapter-display-registry.ts. Retains product, provider, external console or command names in translated operator text: Code."
+    },
+    {
+      "id": "64a5f0687001e432d1f62eec89f19b5a21c509779eea48bfbb9899baef64fc41",
+      "code": "latin",
+      "en": "Label value must be at most 256 UTF-8 bytes",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: index. Retains exact technical terms, product names or configuration literals required by the instruction: UTF-8."
+    },
+    {
+      "id": "c70412deee5ca75fb9526a5a77bbfba963d538899d68abf58b41f85e3a9c0a1d",
+      "code": "latin",
+      "en": "Let agents work in an AWS account through AWS's hosted MCP server, with short-lived credentials made for each connection.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/catalog. Retains exact technical terms, product names or configuration literals required by the instruction: MCP-."
+    },
+    {
+      "id": "19bd1bf7fc6ffb6574468901eb18e728e5657569ee6e4dc85622a648aad1ff19",
+      "code": "latin",
+      "en": "Let connected apps run long actions, such as CI runs or deploys, as tasks Paperclip keeps track of. If an action outlasts a call, a restart, or a deploy, the agent collects the result later and the work is never started twice.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/InstanceExperimentalSettings.tsx. Retains product, provider, external console or command names in translated operator text: CI."
+    },
+    {
+      "id": "787383c4e5da179b0116c450fb7ff421758916b0f1b08e350f3a04cc4426423f",
+      "code": "latin",
+      "en": "Let connected apps run long actions, such as CI runs or deploys, as tasks that Paperclip keeps track of across timeouts, restarts, and deploys, so the work is never started twice.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/shared/src/feature-catalog.ts. Retains product, provider, external console or command names in translated operator text: CI-."
+    },
+    {
+      "id": "75019270e45dedeedc5323bc7ae9c7882befa02d2ce750130f3f50639d93d470",
+      "code": "latin",
+      "en": "Let you start Google Antigravity's native swarm by starting a comment on a task with /swarm. Helper actions are approved automatically by Antigravity's auto mode. Paperclip does not sandbox the helpers: their shell commands can write outside the task folder, for example in temp directories. Local computers with a Google sign-in only.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/shared/src/feature-catalog.ts. Retains product, provider, external console or command names in translated operator text: Antigravity, swarm., Antigravity, Google.."
+    },
+    {
+      "id": "2b4ede2d19fab00df5e24c637194f3ba3a9b3ff371b1f922d6a2148ef7c94918",
+      "code": "latin",
+      "en": "Lets new Cloud workspaces start their first agent right away (OpenCode / GPT-6 Luna via server proxy) before asking the user to connect a model provider.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/shared/src/feature-catalog.ts. Retains product, provider, external console or command names in translated operator text: GPT-6, Luna."
+    },
+    {
+      "id": "826b95e4ad21048d25f7d4bd257d4be4449533b27df5c6b81cd5c7645da069c0",
+      "code": "latin",
+      "en": "List Edge Function secret names",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/connectors/supabase/index.ts. Retains product, provider, external console or command names in translated operator text: Edge, Function."
+    },
+    {
+      "id": "b3bd590851468fc991e0a73a6923decd2c54745eea74314731e84bdb9d18d00a",
+      "code": "latin",
+      "en": "List Edge Functions",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/connectors/supabase/index.ts. Retains product, provider, external console or command names in translated operator text: Edge, Functions."
+    },
+    {
+      "id": "13f499f6fee7d5fb74d5d29ee33530e4434c2ed4ce325cf049762fb07fce163b",
+      "code": "short-key",
+      "en": "Loaded ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/agent-detail/InstructionsBundleSettings.tsx. Loaded state preceding profile or instruction-file information."
+    },
+    {
+      "id": "51afa686626d41be71432319a1b485a5db8d96fec627436c8fb83b38789343b8",
+      "code": "latin",
+      "en": "Local computers with a Google sign-in only. Helper actions are approved automatically. Paperclip does not sandbox the helpers: their shell commands can write outside the task folder, for example in temp directories.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/InstanceExperimentalSettings.tsx. Retains product, provider, external console or command names in translated operator text: Google.."
+    },
+    {
+      "id": "044a22d6dbcd846314b65386831c3974507165f114dd658e2175f258290d6fb3",
+      "code": "latin",
+      "en": "Looks like a secret value — enter an alias name (e.g. GH_TOKEN), not the token itself",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/AgentSecretAccessEditor.tsx. Retains product, provider, external console or command names in translated operator text: GH_TOKEN."
+    },
+    {
+      "id": "ddedb822614f08299cfb621697bec2c57b6b2f00f637288913d266d7c77a9398",
+      "code": "latin",
+      "en": "Looks like a secret value — put the variable name here (e.g. GH_TOKEN) and store the token in Value",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/environment-variables-editor/model.ts. Retains product, provider, external console or command names in translated operator text: GH_TOKEN."
+    },
+    {
+      "id": "c0353a49a24c280229ead0bc4a51a218751b61c053d15e96e207c80578ed24d4",
+      "code": "short-key",
+      "en": "Machine",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/TailscaleSshMachine.tsx. Tailscale SSH machine field label."
+    },
+    {
+      "id": "15dc1ae821e240b4e366ec9c8831d30829c44dbcd49c1ee253e468b52f921d84",
+      "code": "latin",
+      "en": "Machine size for fresh machines: 1 vCPU/4 GB, 2/8 GB, 4/16 GB or 8/32 GB. Leave blank for the org default. A snapshot keeps its own size.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/plugins/sandbox-providers/boxd/src/manifest.ts. Retains product, provider, external console or command names in translated operator text: vCPU."
+    },
+    {
+      "id": "1c9f7996c24c4996a78e137d57349d4546bab9a163dbb84dc3a4abd9230cbd58",
+      "code": "short-key",
+      "en": "Matched",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/issue-properties/structured-task-rows.tsx. Status of a matched task record."
+    },
+    {
+      "id": "42ef943a0558ed6f9cb44600a43aa322c4f41d329278db64413faa2c3995c408",
+      "code": "short-key",
+      "en": "Metrics",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/responsibilities/ResponsibilityMetricSet.tsx. Accessible group label for supporting metrics."
+    },
+    {
+      "id": "89fc82e5c0b38b603604eff6e489bdfbb5cae96cbc48f660361afe3e3de18681",
+      "code": "short-key",
+      "en": "Network",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/CompanyEnvironments.tsx. Network field in SSH environment configuration."
+    },
+    {
+      "id": "022f4f645b87188009a914e3e8dc1afd45ceaec29721a3e58fff0e41faa752ef",
+      "code": "latin",
+      "en": "New ARN or path",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/Secrets.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: ARN."
+    },
+    {
+      "id": "de19671b1d5a11ba32a5c4aa3d03ed27567b92e3158c68f24880c5e5f52826fc",
+      "code": "latin",
+      "en": "Off by default. While off, Google apps are offered through Composio and Arcade instead, and the built-in connector cannot be set up or run.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/InstanceExperimentalSettings.tsx. Retains product, provider, external console or command names in translated operator text: Arcade."
+    },
+    {
+      "id": "d20d00718d5ed5aaaef1f233196a4a60ad8dda0463126a4ce189a2601563a312",
+      "code": "latin",
+      "en": "Off by default: Enter submits, and Shift+Enter adds a new line.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/InstanceExperimentalSettings.tsx. Retains product, provider, external console or command names in translated operator text: Shift+Enter."
+    },
+    {
+      "id": "5e549c6d2def9a735b23be8cebc8e0ec46905a61df0759cce693ca7aa96e12bc",
+      "code": "latin",
+      "en": "Open CloudFormation ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains product, provider, external console or command names in translated operator text: CloudFormation."
+    },
+    {
+      "id": "018ac9dbf2fdb27a0aea7fb95fec66cd6b2643eba1c2c259b0d026902f409397",
+      "code": "latin",
+      "en": "OpenAI Dot is disabled",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/recovery/stranded-notice.ts. Retains product, provider, external console or command names in translated operator text: Dot."
+    },
+    {
+      "id": "55678d55bf5c24318b3c7b81d3843016eb63d87ad9a55c0ff7e6fab55cc38b76",
+      "code": "latin",
+      "en": "Optional snapshot name or ID to restore for each run, for example a machine with your tools preinstalled. Leave blank to start from the default boxd image (Ubuntu 24.04 with Node 24, git, Docker, Claude Code, Codex and OpenCode).",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/plugins/sandbox-providers/boxd/src/manifest.ts. Retains product, provider, external console or command names in translated operator text: boxd, Ubuntu, Code."
+    },
+    {
+      "id": "02a4f14d8812804948084d2d54e1b3167a823f03fa52e5f14b3f7e454378e63e",
+      "code": "latin",
+      "en": "Other Paperclip connections still use this Google account, so Google keeps Paperclip's access until you remove those too.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/googleAccessRemoval.ts. Retains product, provider, external console or command names in translated operator text: Google.."
+    },
+    {
+      "id": "cd63e25c2235b7ca172c8815d702dfe928e930a543524e51c35113ef41f97d9e",
+      "code": "latin",
+      "en": "Paperclip couldn't delete its saved Google sign-in. Disconnect again to retry.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/googleAccessRemoval.ts. Retains product, provider, external console or command names in translated operator text: Google.."
+    },
+    {
+      "id": "68dd841a02f2d53b6ef670a89e5dbdc4f764edb648359f5035d55d04137344c3",
+      "code": "latin",
+      "en": "Paperclip deleted its saved Google sign-in.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/googleAccessRemoval.ts. Retains product, provider, external console or command names in translated operator text: Google.."
+    },
+    {
+      "id": "88f34d1eb4581f82611aeac38c80178f8b54ec819aa895fcf0fd56362ecd332e",
+      "code": "latin",
+      "en": "Paperclip reached AWS. There was nothing to suggest, so fill in naming settings yourself if you need them.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/Secrets.tsx. Retains product, provider, external console or command names in translated operator text: AWS.."
+    },
+    {
+      "id": "7bae252f986ac84843635a5f7d24fd6d175eec8d4a0eb47c4449233c005d2002",
+      "code": "latin",
+      "en": "Paperclip's access to this Google account was also ended at Google.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/googleAccessRemoval.ts. Retains product, provider, external console or command names in translated operator text: Google.."
+    },
+    {
+      "id": "a0c4e82387341d6f68a4a6ef40a2ec937811c75fc3f1dcc86d421efc662ee57e",
+      "code": "latin",
+      "en": "Paperclip's access was ended at Google. If more than one Google account was connected here, check your Google account's third-party connections to be sure.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/googleAccessRemoval.ts. Retains product, provider, external console or command names in translated operator text: Google., Google.."
+    },
+    {
+      "id": "9f8eebebeb5c3840f52c1dc54393c4c209a43cb2ea4ba667f954a52d61fce65b",
+      "code": "latin",
+      "en": "Paste the secret's ARN or path.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/Secrets.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: ARN."
+    },
+    {
+      "id": "30a67f874d90aa8509e956d4c1bff9f3969f2b7ea90515e4327430b49c160368",
+      "code": "latin",
+      "en": "Paste this into your own agent, such as Claude Code or Codex, on a computer signed in to the AWS account agents should use. It includes a short-lived link for this setup, so don’t share it.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains product, provider, external console or command names in translated operator text: Code, AWS.."
+    },
+    {
+      "id": "3c52806d6a59fe0bbeb30fcde7e4ea2499f1012bf38eb313205a5dc2be55416c",
+      "code": "latin",
+      "en": "Paste your 1Password Service Account token",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: index. Retains product, provider, external console or command names in translated operator text: Password."
+    },
+    {
+      "id": "78034a92d455f518d8b92a6b0aaab46b3b09fec3213fab92a9f9f852ed1f8be6",
+      "code": "short-key",
+      "en": "Pin",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/CompanySkills.production.tsx. Action pinning the selected skill revision."
+    },
+    {
+      "id": "cb20bf662e610979eb87edce9a7ce255cf76cc31102a05fa83281f9422911918",
+      "code": "short-key",
+      "en": "Problems",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/coordinator/NeedsYouCardKit.tsx. Heading for problems requiring attention."
+    },
+    {
+      "id": "49a73b388343bda1982876e730c1d56d544b7e9a4f8d3865b2527db46393968d",
+      "code": "latin",
+      "en": "Read our privacy policy, including how we meet Google's Limited Use requirements",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/GoogleWorkspaceServices.tsx. Retains product, provider, external console or command names in translated operator text: Limited, Use."
+    },
+    {
+      "id": "1b031bfd694c42a4487ca546cb814c0d329f1fdbfc5277fe7c7f48b0bbfde894",
+      "code": "short-key",
+      "en": "Reads",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/apps/PluginPermissions.tsx. Group label for read operations in plugin permissions."
+    },
+    {
+      "id": "7932f2d9c74708e6647fef1c82bc1df6c5374a522f74e56e11598ca1da27eddd",
+      "code": "short-key",
+      "en": "Receipts",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/AttentionViews.tsx. Accessible label for attention receipts."
+    },
+    {
+      "id": "dcf082693f2b5eaa46410ba7d2a172e7fe3d7dd186acec65dc12643fd1c4d5c9",
+      "code": "short-key",
+      "en": "Recents",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/CoordinatorSidebar.tsx. Accessible label for recently opened items in the coordinator sidebar."
+    },
+    {
+      "id": "97f7c6973645faaa17ae8684b912e5e7a43ecb22b33a02d034028ca1308c95f8",
+      "code": "glossary",
+      "en": "Reconciling the sandbox…",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/WorkspaceExportRecovery.tsx. The conjugated verb 'checking against' is the glossary meaning of reconciliation in this sandbox progress message."
+    },
+    {
+      "id": "3a59b441feec0b043cd91b56a4730edd9734733cc8573f95589a23d5e0b556b1",
+      "code": "short-key",
+      "en": "Record",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/responsibilities/ResponsibilityBarCard.tsx. Action recording a measurement for the responsibility criterion."
+    },
+    {
+      "id": "913e766b64a9fa8a02e1c662aefd076ef19198544533ab2fd197c98f233d5bee",
+      "code": "latin",
+      "en": "Reference or ARN",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/secrets/SetMyUserSecretDialog.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: ARN."
+    },
+    {
+      "id": "9b1f30991b4645fe91bdfc3868280cc42f3eabdb55c0418a28c7d32ea84aec93",
+      "code": "short-key",
+      "en": "Reload",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/StalledDependencyNotice.tsx. Action refreshing stale dependency information."
+    },
+    {
+      "id": "19fab2eb649a7f439af06e19158b4062df2a2f6776ed64e7ab89b8cf66770a6e",
+      "code": "short-key",
+      "en": "Repeats",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/routine-page/RoutineEditDialog.tsx. Recurrence field label in the routine editor."
+    },
+    {
+      "id": "b34aa6f63e4ad53c23381574f55dd2a67dd6131466b58973062d98d9deeb0ab0",
+      "code": "short-key",
+      "en": "Replaced ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: Secrets. History prefix preceding the replaced secret value version."
+    },
+    {
+      "id": "e8fc5600acb13133f3f5595777e2380d25104d911bd845f9c0c5c70b3e1cdd0e",
+      "code": "latin",
+      "en": "Report the role ARN",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: ARN."
+    },
+    {
+      "id": "30a694771a97de7697aabd2617d4e5e9436d3fb5cc0e5e0042d036bb27c15083",
+      "code": "latin",
+      "en": "Repository outside GitHub App access",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/IssueThreadInteractionCard.tsx. Retains product, provider, external console or command names in translated operator text: App."
+    },
+    {
+      "id": "8b3c04b08029486a7ecda62a0f720788e831399f01aa4c77f388640681baa0ea",
+      "code": "latin",
+      "en": "Requests with an old timestamp are rejected, so sign each request when you send it. Do not use Bearer authentication.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/routine-triggers/webhook-instructions.ts. Retains product, provider, external console or command names in translated operator text: Bearer.."
+    },
+    {
+      "id": "5a789c51b6a447df4b70977e3a9ea1743e69cf7fcb9adbac7b287991fa438389",
+      "code": "latin",
+      "en": "Require Command/Ctrl+Enter to submit task replies and new tasks. Enter inserts a new line.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/shared/src/feature-catalog.ts. Retains product, provider, external console or command names in translated operator text: Command, Ctrl+Enter.."
+    },
+    {
+      "id": "987c839489d7d5b7925278a1e7a9c090c0909b4ad656f2d9f8b2b5f7aa750c38",
+      "code": "glossary",
+      "en": "Resolve a budget stop",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/coordinator/NeedsYouCardKit.tsx. Resolve addresses the cause of a budget stop here, so a verb meaning to fix the stop is appropriate."
+    },
+    {
+      "id": "58d3e7ec0dbac0698d6b09de89a6ee3937dceef705da318d7745bb937144e7ef",
+      "code": "glossary",
+      "en": "Resolve, reassign or cancel it in the recovery control on the task.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/coordinator/NeedsYouCardBodies.tsx. Resolve is one response to a failed recovery in the task control; the translation describes addressing that issue before the reassign and cancel alternatives."
+    },
+    {
+      "id": "4af70b857775d37340f12a3300be99546b8b8fafa7f35fb73c87791d6f7adbe1",
+      "code": "glossary",
+      "en": "Resolving access…",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/agent-detail/AgentAllowedConnectors.tsx. Resolve refers to fetching and checking the agent's access, not closing a decision or task."
+    },
+    {
+      "id": "1886608f65b87100b0ca31d36dad925da0d0edd1b052b4f99628cab52fb6fbde",
+      "code": "latin",
+      "en": "Restore the previous keyboard shortcut for task replies and new tasks: Command/Ctrl+Enter submits, and Enter adds a new line.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/InstanceExperimentalSettings.tsx. Retains product, provider, external console or command names in translated operator text: Command, Ctrl+Enter."
+    },
+    {
+      "id": "082cd081c41610afb0347f1a6b961674710a77db57fee71d3590400464998457",
+      "code": "short-key",
+      "en": "Resumed",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/RoutineDetail.tsx. Status confirming the routine resumed."
+    },
+    {
+      "id": "f145ba33bae7ec61056898080e360ac05dcc225e718b3b1cc195e2c4ce487195",
+      "code": "short-key",
+      "en": "Retrying",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/task-chat/status-notice-presentation.ts. Status of a task retry in the run notice."
+    },
+    {
+      "id": "1a66c1c8332626a1e49eac326bc44fe8f260420ce8733601f321748a196dcfc9",
+      "code": "latin",
+      "en": "Role ARN",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: ARN."
+    },
+    {
+      "id": "1e4faafa6f23fca8dcf13ca54e76e3b7e470bd32304a3626fc4f08a2086fe42c",
+      "code": "latin",
+      "en": "Role ARN (optional)",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: index. Retains exact technical terms, product names or configuration literals required by the instruction: ARN."
+    },
+    {
+      "id": "bcb30a086eeaf72431e92deb1496411ecd7b4078d267b07cc443d9c90ed6c856",
+      "code": "latin",
+      "en": "Run GitHub Copilot agents with your Copilot account.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/catalog. Retains product, provider, external console or command names in translated operator text: Copilot, Copilot.."
+    },
+    {
+      "id": "7a8596c9f93b4fd90b1a5a3c0f4e2eccf07f3ec5f11ed874cf7c8510b388983e",
+      "code": "short-key",
+      "en": "Scopes",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/MachineSignInSetup.tsx. OAuth scopes field label, translated as scopes of access."
+    },
+    {
+      "id": "f67b7daa214c807e9d5e5625c9fc4659cfb72a4774f62be754c26116e0859d49",
+      "code": "latin",
+      "en": "Search and read meetings, transcripts, action items, calendar events and email, and manage action items, tags, folders and meeting notes. Circleback share tools can share meetings and folders with other people or anyone with the link, and delete tools cannot be undone. Set share and delete actions to Ask first before agents run unattended.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: index. Retains product, provider, external console or command names in translated operator text: Circleback."
+    },
+    {
+      "id": "efccd810522c204e8ade28f48a31597437085a35ae0ac220cbb89f50065d6ae9",
+      "code": "latin",
+      "en": "Select a repository or a named Cursor cloud environment.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/adapters/codex-local/config-fields.tsx. Retains product, provider, external console or command names in translated operator text: Cursor.."
+    },
+    {
+      "id": "c6a47cbc616935da8e63d11038fb64fe99e8527928d4cfea6cfb31a61f074806",
+      "code": "latin",
+      "en": "Select an organization to connect Tailscale.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/apps/TailscaleConnector.tsx. Retains product, provider, external console or command names in translated operator text: Tailscale.."
+    },
+    {
+      "id": "da47cfbf31072b8cf4648bbdab4076d5a5af7fdb197d2c1194ee486740d8f6b6",
+      "code": "latin",
+      "en": "Send /swarm without changing the assignee.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/task-chat/TaskChatComposer.tsx. Retains product, provider, external console or command names in translated operator text: swarm."
+    },
+    {
+      "id": "ab29e218b271af855887fa46d3a56f7146a47605cdfbf910db4a873993473875",
+      "code": "latin",
+      "en": "Send Codex, Claude Code and native OpenCode execution data to your observability service.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/observability/AgentObservabilitySettings.tsx. Retains product, provider, external console or command names in translated operator text: Code."
+    },
+    {
+      "id": "e35f40e809d09d0516e27ff1c9ab40893beec898887b061aeef518ceaf68ccc9",
+      "code": "latin",
+      "en": "Send a unique Idempotency-Key header for each event and reuse it on retries.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/routine-triggers/webhook-instructions.ts. Retains exact technical terms, product names or configuration literals required by the instruction: Idempotency-Key."
+    },
+    {
+      "id": "3245895235571941b0232365301f5953488b7f6848b0596c3acc169966f5bacb",
+      "code": "latin",
+      "en": "Set AccessPolicyArn to the managed policy agents should have. This connection has full access, so there is no default.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains product, provider, external console or command names in translated operator text: AccessPolicyArn."
+    },
+    {
+      "id": "b4244a9082780b775e4a6af7288a35299e9ff9d3a889ea04b28826410d2a2b9a",
+      "code": "latin",
+      "en": "Show and allow the built-in Google Workspace connector while its Google app verification is pending. When off, Google apps are offered through Composio and Arcade instead.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/shared/src/feature-catalog.ts. Retains product, provider, external console or command names in translated operator text: Google., Arcade.."
+    },
+    {
+      "id": "59ac789a568f52a8efb5f4a38bf1b17f6c78efc007cf7d7ea7b00199150b7234",
+      "code": "glossary",
+      "en": "Show and allow the built-in Google Workspace connector while its Google app verification is pending. When off, Google apps are offered through Composio and Arcade instead.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/shared/src/feature-catalog.ts. Google Workspace names the product; the description is not referring to a Paperclip workspace."
+    },
+    {
+      "id": "e2721ba4893dcf7620f33b55b1bd90a3f6bc3f04564f4dab894256f684233d04",
+      "code": "glossary",
+      "en": "Show the built-in Google Workspace connector for Gmail, Drive, and Calendar while Google verification is pending.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/InstanceExperimentalSettings.tsx. Google Workspace names the product; the description is not referring to a Paperclip workspace."
+    },
+    {
+      "id": "e5346583ad5163a2c7a9a7c4354ae0add5aa1222280f357f2f552efb9a161b37",
+      "code": "latin",
+      "en": "Sign each request with HMAC-SHA256 using the secret key. The signed message is the Unix timestamp in seconds, a period, and the exact JSON body.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/routine-triggers/webhook-instructions.ts. Retains exact technical terms, product names or configuration literals required by the instruction: HMAC-SHA256, Unix, JSON.."
+    },
+    {
+      "id": "1bf760d971dabc10ad08c8580cd53a5ff96741e8a15ac833a5a21b85c80ccf30",
+      "code": "latin",
+      "en": "Sign in to Antigravity for your agents.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/catalog. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "78265a104299602d7bb8bdf9227da86396b54c82335f5a8eeb4f3d15dee8a084",
+      "code": "latin",
+      "en": "Sign in with Circleback",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: index. Retains product, provider, external console or command names in translated operator text: Circleback."
+    },
+    {
+      "id": "57e78b1acdf460b3634659dabcd429c243a45054749d0d0a260004d4fb0d2c88",
+      "code": "latin",
+      "en": "Sign in with Circleback. Meetings appear as cards in chat.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/lib/app-gallery-copy.ts. Retains product, provider, external console or command names in translated operator text: Circleback.."
+    },
+    {
+      "id": "4fd11d528768aa6a2c306e5ff009b16e4e750616518cac3e0d32a4a02e90bb07",
+      "code": "latin",
+      "en": "Slack MCP access is disabled for this app. Ask the Slack app owner to enable Model Context Protocol under Features → Agents & AI Apps, then try again.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/oauthFailureMessages.ts. Retains exact technical terms, product names or configuration literals required by the instruction: Model, Context, Protocol, Features, Agents, AI."
+    },
+    {
+      "id": "193d623029855fcce5d747cf96f30850a15ae88034e85a8f3f7dbac135769713",
+      "code": "glossary",
+      "en": "Slack MCP access is disabled for this app. Ask the Slack app owner to enable Model Context Protocol under Features → Agents & AI Apps, then try again.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/oauthFailureMessages.ts. Agents & AI Apps is the exact menu item in Slack's console and is retained with the complete navigation path."
+    },
+    {
+      "id": "3bd582742c2d277867179bc9995f3c575f7ab100d477ce1d17d8ffe9931e25d2",
+      "code": "latin",
+      "en": "Start a comment on a Google Antigravity agent's task with /swarm to run its native swarm: a coordinator, helpers and a checker that work together in the task folder.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/InstanceExperimentalSettings.tsx. Retains product, provider, external console or command names in translated operator text: Antigravity, swarm."
+    },
+    {
+      "id": "1a27266f38100f50987adc834828dc8386e7ec41a62d9767f7c82518ce5000f6",
+      "code": "short-key",
+      "en": "Starter",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/OnboardingWizard.tsx. Fallback label for the starter plan badge when the model is unavailable."
+    },
+    {
+      "id": "ac3d0ecb740d565d9c0e42c374d228bc21e6ecf2d79af6661dda9055a15c4950",
+      "code": "latin",
+      "en": "Submit task message / add a new line (Command/Ctrl+Enter is available in Experimental settings)",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/DesignGuide.tsx. Retains product, provider, external console or command names in translated operator text: Command, Ctrl+Enter."
+    },
+    {
+      "id": "dfd46c1de6e59694ce0d0c918f077902451cc65c683ed8512f0cc88ddfc9f889",
+      "code": "short-key",
+      "en": "Swarm",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/task-chat/TaskChatBubble.tsx. User-facing label for a collaborative Antigravity run in task chat."
+    },
+    {
+      "id": "a0b2de0798eb4d3aaa14e4406586d10f21f7d4cab84055b9d43178b233b4d4e9",
+      "code": "latin",
+      "en": "Swarm did not start, and nothing was changed. Send /swarm again to try once more.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/TaskChatThread.tsx. Retains product, provider, external console or command names in translated operator text: swarm."
+    },
+    {
+      "id": "dfe638b6c550f77d1f99a6f271d9202269bf6088db4791b12df96e119a55a9f7",
+      "code": "latin",
+      "en": "Swarm uses the agent's configured model. Clear the model and effort choices for this message, then send /swarm.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/task-chat/composer-commands.ts. Retains product, provider, external console or command names in translated operator text: swarm.."
+    },
+    {
+      "id": "dea0ca30b858f4ec77bf6d99bb85be6529a364ff6b85034ae168931f426538c1",
+      "code": "latin",
+      "en": "Tailscale IP address or MagicDNS name of your machine.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/CompanyEnvironments.tsx. Retains product, provider, external console or command names in translated operator text: IP-, MagicDNS.."
+    },
+    {
+      "id": "69e26af9766f7106a23630b5db7790546261bf35b07592f1e2c58bc962ef8d9e",
+      "code": "latin",
+      "en": "Tailscale authorization could not be completed. Try again.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/apps/TailscaleConnector.tsx. Retains product, provider, external console or command names in translated operator text: Tailscale.."
+    },
+    {
+      "id": "b70f28a86f28a706d24958d9298bfbd908370d8fe7221feb27e80042a16ca310",
+      "code": "short-key",
+      "en": "Testing",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/routine-page/routine-summary.ts. Testing status in the routine summary."
+    },
+    {
+      "id": "9b1efcc1486e8cb8ea984e3943d9c1205999036b03e802ce3d9f58a086f2ff62",
+      "code": "latin",
+      "en": "The Paperclip GitHub App installation for this account or organization is suspended. Ask an administrator to unsuspend it on GitHub, refresh access on the Permissions page, then ask the agent to continue.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/IssueThreadInteractionCard.tsx. Retains product, provider, external console or command names in translated operator text: App."
+    },
+    {
+      "id": "7e251a4b9a750594ea16c50b2343e32e82765f1e1d1abab4c3569eb556790d14",
+      "code": "latin",
+      "en": "The Paperclip GitHub App is not installed on this repository’s organization or account, so refreshing access cannot grant write permission here. Post on GitHub directly, use a personal access token connection, or have an administrator of that organization install the Paperclip GitHub App.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/IssueThreadInteractionCard.tsx. Retains product, provider, external console or command names in translated operator text: App, App.."
+    },
+    {
+      "id": "61537931bb04063b3641b6e470dd3249524bbc2548b10577f16c07940b1a8183",
+      "code": "latin",
+      "en": "The provider refused Paperclip’s automatic sign-in setup. Ask the provider to allowlist Paperclip’s callback URL, or use your own OAuth client ID.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/oauthFailureMessages.ts. Retains exact technical terms, product names or configuration literals required by the instruction: OAuth-."
+    },
+    {
+      "id": "dc2be75b15155654806f46345a3474806c3f599f8b298a72319e822adec94636",
+      "code": "latin",
+      "en": "The provider rejected Paperclip’s callback URL during automatic sign-in setup. Ask the provider to allowlist Paperclip’s callback URL, or use your own OAuth client ID.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/oauthFailureMessages.ts. Retains exact technical terms, product names or configuration literals required by the instruction: OAuth-."
+    },
+    {
+      "id": "b5cdb43f0e5f8afe93357441c78b90321f74612263e110279347ebcb067d2e1f",
+      "code": "latin",
+      "en": "The provider returned an invalid response during automatic sign-in setup. Try again or use your own OAuth client ID.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/oauthFailureMessages.ts. Retains exact technical terms, product names or configuration literals required by the instruction: OAuth-."
+    },
+    {
+      "id": "ef70431285d7a117dcd4de9e1b16e2e65b78f283035779fa50ed80c6f2a1fdbb",
+      "code": "latin",
+      "en": "The view must call ui/initialize first",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/mcp-app/mcp-app-host.ts. Retains product, provider, external console or command names in translated operator text: initialize."
+    },
+    {
+      "id": "a064c9855f29c5afff88fe79949fdd481f99e4e3a6e2fe96beff8818087c8a02",
+      "code": "short-key",
+      "en": "Through ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: RoutineDetail. Prefix introducing a routine's ending date."
+    },
+    {
+      "id": "27d22b1724bb34e42e99bb349bbc916c8d622be1fe75fa82e653e8730033a6c4",
+      "code": "latin",
+      "en": "Tip: paste NAME=value and both fields fill in.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/Secrets.tsx. Retains product, provider, external console or command names in translated operator text: NAME, value."
+    },
+    {
+      "id": "fee438dc2f5ea31427e706e99418c2c7c9ca9c96acabc616b07ebad127f87065",
+      "code": "latin",
+      "en": "Toggle Command/Ctrl+Enter to submit",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/InstanceExperimentalSettings.tsx. Retains product, provider, external console or command names in translated operator text: Command, Ctrl+Enter."
+    },
+    {
+      "id": "91e2cc2994a93beb3c9fbeb66a2f5d1786957233a94cb9d24c740983d57ab020",
+      "code": "latin",
+      "en": "Toggle Google Antigravity swarm experimental setting",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/InstanceExperimentalSettings.tsx. Retains product, provider, external console or command names in translated operator text: Antigravity."
+    },
+    {
+      "id": "e8c100750f8d93cad18c7bc5e6409d9764ad57b985cd213629adae73a272b709",
+      "code": "glossary",
+      "en": "Toggle Paperclip Google Workspace connector experimental setting",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/InstanceExperimentalSettings.tsx. Google Workspace names the connector's product, not a Paperclip workspace."
+    },
+    {
+      "id": "80400313724b8ecaa3bb6c12c60cdfa9aec1b045066ca197b2f809c6b33c1e35",
+      "code": "short-key",
+      "en": "Unclear",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/lib/responsibility-agent-status.ts. Indeterminate responsibility status."
+    },
+    {
+      "id": "b7ff86ba16c20e6d873fd813c5b535fc7babc37e5adf286726a952b1b595ef35",
+      "code": "short-key",
+      "en": "Unit",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/responsibilities/ResponsibilityBarFields.tsx. Field naming the unit of measurement."
+    },
+    {
+      "id": "8b7d80763c45b59df8a6dafbe3a6a77290909975c981f52fbb2c6a9dd77b732f",
+      "code": "short-key",
+      "en": "Unpin",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/AgentChatPin.tsx. Action removing a pinned item from agent chat."
+    },
+    {
+      "id": "74a7fc81f747289cc9f164d5e8980c4ff968d5be39c41d8dfea6bfc83a7c26b7",
+      "code": "short-key",
+      "en": "Unpin ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/AgentChatPin.tsx. Accessible-name prefix for removing a named pinned item."
+    },
+    {
+      "id": "29cc6cdc33f290aad56a17e737ca802e0b54d6f48587d121db917843746501c1",
+      "code": "latin",
+      "en": "Use a scoped Supabase personal access token for hosted MCP.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/catalog. Retains exact technical terms, product names or configuration literals required by the instruction: MCP-."
+    },
+    {
+      "id": "b91868bf7b5b61ddeff23f99577036428f3a3ae2987ab35bbd7f39e816754bc1",
+      "code": "latin",
+      "en": "Use a slash to put it in a folder, like staging/API_KEY.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/Secrets.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: staging, API_KEY.."
+    },
+    {
+      "id": "1a451311b8a4b45366cc67a0599eefd42230c659855387cd0adcc160a4fec07b",
+      "code": "latin",
+      "en": "Use browser sign-in for Circleback's hosted MCP server.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/catalog. Retains exact technical terms, product names or configuration literals required by the instruction: MCP-, Circleback."
+    },
+    {
+      "id": "223313e7babc877c41ae28f276ff31b25fe577fdb8519bef75ef3302593a0470",
+      "code": "latin",
+      "en": "Use the full role ARN, like arn:aws:iam::123456789012:role/",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: ARN, arn, role."
+    },
+    {
+      "id": "9151a81fe48cb34d87d5a04544f44f32f1b178cee2b058502b2959aa61626a2d",
+      "code": "latin",
+      "en": "Use the remote user's provider login instead of the agent's Paperclip AI account.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/CompanyEnvironments.tsx. Retains product, provider, external console or command names in translated operator text: AI."
+    },
+    {
+      "id": "64307426c0aabd8f0bc1b739b6bb7bb21f87eb8f142e9f4ce0c164bbbb0c9ad5",
+      "code": "short-key",
+      "en": "Usually ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: RoutineDetail. Prefix before the usual routine schedule."
+    },
+    {
+      "id": "0cb8ba0a1a3c3b035b494d665f5d0bfcd37db81165b6192975a5c9e2f820bfe4",
+      "code": "short-key",
+      "en": "Vaults",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/Secrets.tsx. Label for the vault list in Secrets."
+    },
+    {
+      "id": "7fb844455834429d53de877cdac4b1c92e7cc621baf2206699e0a97c5aab5499",
+      "code": "latin",
+      "en": "Vercel created a deployment without confirming the requested preview environment. Inspect this deployment before any retry; it may use Production environment variables and domains.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: server/src/services/connectors/vercel/index.ts. Retains product, provider, external console or command names in translated operator text: Production.."
+    },
+    {
+      "id": "46dd5a6dee258fce48b1e7ed1a1a50cbf35671ff71cd69c14aaa2ff5f5427903",
+      "code": "short-key",
+      "en": "Volume",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/shared/src/responsibility-bars.ts. Measurement type for a count or volume."
+    },
+    {
+      "id": "972ce449475aa41abb22acc9f6793a678d60d3a3822d376cdbc5b636507c14b9",
+      "code": "latin",
+      "en": "Waiting for a Tailscale administrator to approve this device.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/apps/TailscaleDeviceSignIn.tsx. Retains product, provider, external console or command names in translated operator text: Tailscale.."
+    },
+    {
+      "id": "6dd3106229366e033e5c937129a9e4cd8799a2a1ddaa259359125ac95cb74241",
+      "code": "short-key",
+      "en": "Webhooks",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/routine-page/RoutineEditDialog.tsx. Webhook section heading in the routine editor."
+    },
+    {
+      "id": "ea4ff6cba6f86735803c42fb6b6c5666bbd8ac6ae3ca9a80a27116ee142b7e8d",
+      "code": "latin",
+      "en": "What should the agent do each time? Type / for skills and routines, @ to mention, {{name}} to ask for a value.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/routine-page/RoutineEditDialog.tsx. Retains product, provider, external console or command names in translated operator text: name."
+    },
+    {
+      "id": "762f5128d7d30d6a7dd08e773510fbac0a36886f30c161ddd3f0e3ac81562f8a",
+      "code": "latin",
+      "en": "When the stack finishes, copy RoleArn from its Outputs tab into the Role ARN field below. If this role came from this template before, update that stack (",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: RoleArn, Outputs, ARN."
+    },
+    {
+      "id": "bf7f0bf569824455199b6249fa640dc7040ecc97c38a0c12673f65ca31dad5db",
+      "code": "short-key",
+      "en": "Who",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/responsibilities/ResponsibilityDelegateDialog.tsx. Assignee heading in the responsibility delegation form."
+    },
+    {
+      "id": "d4d61eb79cbc5355282c8d2537331fffdbe184b9b1834e7e4f4d4bf574851038",
+      "code": "short-key",
+      "en": "With ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/lib/responsibility-views.ts. Prefix preceding the person responsible for the item."
+    },
+    {
+      "id": "eb1c2688e1893244d518b717865b2f3e483f988b3a8abb6f25d403b7880babe7",
+      "code": "latin",
+      "en": "With CloudFormation",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains product, provider, external console or command names in translated operator text: CloudFormation."
+    },
+    {
+      "id": "bdb42798266eedcea289aa647afdadd7745b21f72527e1816b374d090437843c",
+      "code": "short-key",
+      "en": "Withdraw ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/AttentionCloseMenu.tsx. Button label prefix for withdrawing the pending request."
+    },
+    {
+      "id": "6bb5d3cf0ab484b931a87ac5ac4b44951b12feda469ede03481e2fa8f019948c",
+      "code": "short-key",
+      "en": "Withdrew ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/hooks/useAttentionViews.ts. Status prefix for the number of withdrawn requests."
+    },
+    {
+      "id": "fd583c1007487dc703aab3205b1461990cf46d0e26e8eb3534d2d4b028668ac6",
+      "code": "latin",
+      "en": "Write what the swarm should do after /swarm.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/components/task-chat/TaskChatComposer.tsx. Retains product, provider, external console or command names in translated operator text: swarm."
+    },
+    {
+      "id": "83f336af31df15d44a808a2ddbc95c57a9589e7d32f0895e35498cd32364dd6d",
+      "code": "short-key",
+      "en": "Writes",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/pages/apps/PluginPermissions.tsx. Group label for write operations in plugin permissions."
+    },
+    {
+      "id": "799f4e2f201c303a36978bd02fd714454ce1d3d986d0fe16708ac490d7cfd9fd",
+      "code": "short-key",
+      "en": "Written ",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: Responsibilities. Status prefix preceding the author of a responsibility report."
+    },
+    {
+      "id": "97c78e1807a05f4a261b4d2e2169b29c034f39766f117188192e5d35e203b16d",
+      "code": "latin",
+      "en": "You signed in, but the Paperclip for GitHub app isn’t installed on any account you can use. Install it and choose at least one repository, then try again. An organization owner may need to approve the install.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/oauthFailureMessages.ts. Retains product, provider, external console or command names in translated operator text: for."
+    },
+    {
+      "id": "85fa00bfb463603c384a43c98c14fb3a19535d1b4c1d47ca5e82a44f0dc9a84d",
+      "code": "latin",
+      "en": "Your agent finished without a role ARN Paperclip could use. Paste it under Or do it by hand.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains exact technical terms, product names or configuration literals required by the instruction: ARN."
+    },
+    {
+      "id": "d51c3e9426324b2ea5c31d395ae63e05321cab115747fc68c8472c870de05017",
+      "code": "latin",
+      "en": "boxd Machine",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/plugins/sandbox-providers/boxd/src/manifest.ts. Retains product, provider, external console or command names in translated operator text: boxd."
+    },
+    {
+      "id": "66e655dcb48872daa7586048e8c34409b16d59d46708c0020f6b9bb4fafafed0",
+      "code": "latin",
+      "en": "boxd Sandbox Provider",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/plugins/sandbox-providers/boxd/src/manifest.ts. Retains product, provider, external console or command names in translated operator text: boxd."
+    },
+    {
+      "id": "a3baf135328f040efa43e55eb20a79891a2d0b07e7ca572137e189c03bb944f1",
+      "code": "latin",
+      "en": "boxd sandbox provider plugin healthy",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: packages/plugins/sandbox-providers/boxd/src/plugin.ts. Retains product, provider, external console or command names in translated operator text: boxd."
+    },
+    {
+      "id": "b89231aa6d4f61a816b3fb0f69743999eecc4dd297cdb40bd354673fbd1b7069",
+      "code": "latin",
+      "en": "in the AWS account agents should use, create a stack, choose Upload a template file, and select the downloaded file.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/features/connections/AwsRoleSetup.tsx. Retains product, provider, external console or command names in translated operator text: Upload, template, file."
+    },
+    {
+      "id": "ae8004a331552ac5970c0a6714009ff2aa52ff0cb125346b0ec117825cd49873",
+      "code": "latin",
+      "en": "observed is read-only. Edit spec to change configuration.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/lib/agent-configuration/save.ts. Retains product, provider, external console or command names in translated operator text: observed, spec.."
+    },
+    {
+      "id": "4cce0c5866b9ed73d57cb10d21b3b1cfc1dad1f2a4dcdfa0f343889ebbb32c19",
+      "code": "latin",
+      "en": "observed is read-only. Remove this block and edit spec to change configuration.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/lib/agent-configuration/resolve.ts. Retains product, provider, external console or command names in translated operator text: observed, spec.."
+    },
+    {
+      "id": "5694db070dff95083a2449363008c3c7642ef12ab3e67bf6c1a46dcedde58b54",
+      "code": "latin",
+      "en": "tools.policies must be scoped only to this agent.",
+      "reason": "Paperclip 2026.1207.0. Source or shipped UI module: ui/src/lib/agent-configuration/tools.ts. Retains product, provider, external console or command names in translated operator text: tools.policies."
+    },
+    {
+      "id": "fc17f8fdc32d8513b77fe605e2dbce02dc51b8d9295624cfe9785a1c14842fb5",
+      "code": "latin",
+      "en": " Use a Kimi Code API key for this runner.",
+      "reason": "Paperclip 2026.1207.0. Retains the exact Kimi Code product name in the API-key instruction."
+    },
+    {
+      "id": "549f169deea5d4031dbf9d5e8855fecf4e57d933909d118edf22b07be2596089",
+      "code": "latin",
+      "en": "Connect your tailnet to use its machines in SSH environments.",
+      "reason": "Paperclip 2026.1207.0. Retains the SSH protocol identifier in the Tailscale connector description."
+    },
+    {
+      "id": "be8f971771d6b55fc5472e7966e43a015f91f509c4756629addf1c8a5d45ea8e",
+      "code": "latin",
+      "en": "Give Paperclip access to your tailnet, then choose one of its machines when creating an SSH environment. Agents can use any harness supported by that environment.",
+      "reason": "Paperclip 2026.1207.0. Retains the SSH protocol identifier in the environment instructions."
+    },
+    {
+      "id": "fbe8c80dee8d5f30062769fdb14ec9b313e72c6114bcc4fc0e9aac0a040c2b81",
+      "code": "latin",
+      "en": "Give the other system this address. Each call (POST) starts one run.",
+      "reason": "Paperclip 2026.1207.0. Retains the exact POST HTTP method required by the webhook sender."
+    },
+    {
+      "id": "67af757e63b7211d2d99777b2cd04cc65f5e43713d5f90d40b893eaea09353f2",
+      "code": "latin",
+      "en": "Requires an authenticated instance with a public HTTPS URL. Turning this off blocks Dot calls and new work; saved connections are kept.",
+      "reason": "Paperclip 2026.1207.0. Retains the HTTPS protocol identifier and OpenAI Dot product name in the experimental setting."
+    },
+    {
+      "id": "b246dd36cd875bdbbb22565b4c15c50e60dd57997c05902b7f345cd6b605b40a",
+      "code": "latin",
+      "en": "Sandbox provider plugin that runs Paperclip environments on boxd microVMs, with suspend and resume for reused leases.",
+      "reason": "Paperclip 2026.1207.0. Retains the boxd provider name in the sandbox plugin catalog."
+    },
+    {
+      "id": "c658989e53a4d7d0fab039a4f41576f48b54bd1d751d766b99653837c13d8184",
+      "code": "latin",
+      "en": "This Paperclip instance is not served over HTTPS, which AWS requires.",
+      "reason": "Paperclip 2026.1207.0. Retains the AWS provider name and HTTPS protocol in the connection error."
+    },
+    {
+      "id": "48e263e6762c3a6455ca1f3e50044cac861fa55fa856664774a20f74fc3fd037",
+      "code": "latin",
+      "en": "Use when this Paperclip instance has a public HTTPS address. AWS trusts this connection directly, so Paperclip stores no AWS keys.",
+      "reason": "Paperclip 2026.1207.0. Retains the AWS provider name and HTTPS protocol in the connection mode description."
+    },
+    {
+      "id": "ea9fcb81857ca8ba13f77587d846ac8442734b3f24b8ff7108cdbc25164a8972",
+      "code": "short-key",
+      "en": "Writing",
+      "reason": "Paperclip 2026.1207.0. Label of a plan being written in TaskChatPlanPreviewCard. The exact key is runtime-only to preserve the runner API label."
+    },
+    {
+      "id": "42d96b937072f3617546c5923f8c28197ec2d8aa6c4795955ff3df3d49a5ad52",
+      "code": "short-key",
+      "en": "withdraw",
+      "reason": "Paperclip 2026.1207.0. Verb label in the attention UI. The exact key is runtime-only to preserve the data-attention-close-mode attribute value."
+    },
+    {
+      "id": "f81633f6e6ab8f2dfc908d2846efa008a075194f265ce3a3345eafcd455c0c0a",
+      "code": "latin",
+      "en": "Create, update, and read Linear issues.",
+      "reason": "Paperclip 2026.1207.0. Linear is the product name in its official app-definition description."
+    },
+    {
+      "id": "2b2aaadbd835b6fc108939a113061afb5d8f0adc403fcc4aff9fae352dbdecde",
+      "code": "latin",
+      "en": "Read and update pages in your Notion workspace.",
+      "reason": "Paperclip 2026.1207.0. Notion is the product name in its official app-definition description."
+    },
+    {
+      "id": "9626407a6b1b1228a2695af0c01e9c0b28925cdef0cfa741ea0f180634bc6ed0",
+      "code": "latin",
+      "en": "Connect through Arcade.",
+      "reason": "Paperclip 2026.1207.0. Arcade is the name from the official Marketplace aggregator registry in the generated connector caption."
+    },
+    {
+      "id": "b97c08b433f6fab1d2913fbc8c1be73360e18d297ada279f9fa9e5f5e0982d6b",
+      "code": "latin",
+      "en": "Connect through Composio or Arcade.",
+      "reason": "Paperclip 2026.1207.0. Composio and Arcade are names from the official Marketplace aggregator registry in the generated connector caption."
     }
   ]
 }

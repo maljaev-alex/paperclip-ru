@@ -35,6 +35,106 @@ test('raw audit keys and accessible roster choices preserve their source values'
   assert.equal(await page.getByRole('button').getAttribute('aria-label'), 'Подключить локальную конечную точку');
 });
 
+test('marketplace tiles translate catalog descriptions and retain custom application data', async t => {
+  const browser = await chromium.launch({ channel: 'chromium', headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.addScriptTag({ content: buildOverlay(loadDictionary(), { toolVersion: 'test' }) });
+  const views = await page.evaluate(() => {
+    const rows = [
+      { key: 'gallery:local', name: 'Local endpoint', description: 'Give agents access to GitHub repositories, issues, and pull requests.' },
+      { key: 'aggregator:make', name: 'Make', description: 'Connect through Composio.' },
+      { key: 'application:qa', name: 'Local endpoint', description: 'Save' },
+    ];
+    return rows.map(row => ({ ...row, ...window.__paperclipRu.catalogTileText(row) }));
+  });
+  assert.equal(views[0].name, 'Локальная конечная точка');
+  assert.match(views[0].description, /доступ к репозиториям/u);
+  assert.equal(views[1].name, 'Make');
+  assert.match(views[1].description, /через Composio/u);
+  assert.deepEqual(views[2], { key: 'application:qa', name: 'Local endpoint', description: 'Save' });
+});
+
+test('secret names, folder segments, references and descriptions stay verbatim in the December settings view', async t => {
+  const browser = await chromium.launch({ channel: 'chromium', headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.route('http://127.0.0.1/**', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><body></body>' }));
+  await page.goto('http://127.0.0.1/CMP/company/settings/secrets');
+  await page.addScriptTag({ content: buildOverlay(loadDictionary(), { toolVersion: 'test' }) });
+  await page.evaluate(() => {
+    document.body.innerHTML = `
+      <div data-testid="secrets-card-view"><span class="truncate font-medium text-foreground">Dashboard</span></div>
+      <div data-testid="secrets-table-view"><span class="min-w-0 truncate text-sm"><span class="text-muted-foreground">Settings/</span><span class="font-medium text-foreground">Save</span></span></div>
+      <li data-testid="provider-vault-user-id"><h3 class="text-sm font-medium">Settings</h3><span data-slot="badge">Default</span></li>
+      <div data-testid="secret-details"><h2 data-slot="sheet-title"><span class="min-w-0 truncate">Dashboard</span></h2>
+        <dl><div><dt>Description</dt><dd class="min-w-0 text-foreground">Save</dd></div>
+        <div><dt>Reference</dt><dd><span class="break-all font-mono text-xs">Dashboard</span></dd></div></dl></div>
+      <button>Save</button>`;
+    window.__paperclipRu.resweep();
+  });
+  assert.equal(await page.locator('[data-testid="secrets-card-view"]').textContent(), 'Dashboard');
+  assert.equal(await page.locator('[data-testid="secrets-table-view"]').textContent(), 'Settings/Save');
+  assert.equal(await page.locator('li h3').textContent(), 'Settings');
+  assert.equal(await page.locator('[data-slot="badge"]').textContent(), 'По умолчанию');
+  assert.equal(await page.locator('h2').textContent(), 'Dashboard');
+  assert.deepEqual(await page.locator('dd').allTextContents(), ['Save', 'Dashboard']);
+  assert.equal(await page.locator('dt').first().textContent(), 'Описание');
+  await page.locator('dd').first().evaluate(el => { el.firstChild.nodeValue = 'Dashboard'; });
+  assert.equal(await page.locator('dd').first().textContent(), 'Dashboard');
+  assert.equal(await page.getByRole('button').textContent(), 'Сохранить');
+});
+
+test('known section breadcrumbs translate without changing entity name breadcrumbs', async (t) => {
+  const browser = await chromium.launch({ channel: 'chromium', headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.route('http://127.0.0.1/**', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><html><body></body></html>' }));
+  const overlay = buildOverlay(loadDictionary(), { toolVersion: 'test' });
+  const cases = [
+    ['/CMP/agents/qa/skills', 'Skills', 'Навыки'],
+    ['/CMP/agents/qa/tools', 'Tools', 'Инструменты'],
+    ['/CMP/agents/qa/api-keys', 'API Keys', 'Ключи API'],
+    ['/CMP/agents/qa/channels', 'Channels', 'Каналы'],
+    ['/CMP/apps/review', 'Reviews', 'Проверки'],
+    ['/CMP/skills/sources', 'Sources', 'Источники'],
+    ['/CMP/skills/sources/new', 'Sources', 'Источники'],
+    ['/CMP/agents/qa/overview', 'Skills', 'Skills'],
+    ['/CMP/projects/qa/issues', 'Reviews', 'Reviews'],
+    ['/CMP/issues/CMP-1', 'Sources', 'Sources'],
+    ['/CMP/agents/qa/skills', 'Dashboard', 'Dashboard'],
+  ];
+  for (const [route, name, expected] of cases) {
+    await page.goto(`http://127.0.0.1${route}`);
+    await page.addScriptTag({ content: overlay });
+    await page.evaluate(name => {
+      document.body.innerHTML = `<nav data-slot="breadcrumb"><ol><li><span class="text-foreground font-normal truncate" data-slot="breadcrumb-page" role="link" aria-disabled="true" aria-current="page" aria-label="${name}" title="${name}">${name}</span></li></ol></nav>`;
+      window.__paperclipRu.resweep();
+    }, name);
+    const breadcrumb = page.locator('[data-slot="breadcrumb-page"]');
+    assert.equal(await breadcrumb.innerText(), expected, route);
+    assert.equal(await breadcrumb.getAttribute('aria-label'), expected, route);
+    assert.equal(await breadcrumb.getAttribute('title'), expected, route);
+  }
+  await page.goto('http://127.0.0.1/CMP/skills/sources/new');
+  await page.addScriptTag({ content: overlay });
+  await page.evaluate(() => {
+    document.body.innerHTML = `<nav data-slot="breadcrumb"><ol>
+      <li><a class="truncate" data-slot="breadcrumb-link" href="/CMP/skills/sources" title="Sources" aria-label="Sources">Sources</a></li>
+      <li><a class="truncate" data-slot="breadcrumb-link" href="/CMP/projects/qa" title="Sources" aria-label="Sources">Sources</a></li>
+    </ol></nav>`;
+    window.__paperclipRu.resweep();
+  });
+  const parentSource = page.locator('[data-slot="breadcrumb-link"][href="/CMP/skills/sources"]');
+  assert.equal(await parentSource.innerText(), 'Источники');
+  assert.equal(await parentSource.getAttribute('aria-label'), 'Источники');
+  assert.equal(await parentSource.getAttribute('title'), 'Источники');
+  const unrelatedLink = page.locator('[data-slot="breadcrumb-link"][href="/CMP/projects/qa"]');
+  assert.equal(await unrelatedLink.innerText(), 'Sources');
+  assert.equal(await unrelatedLink.getAttribute('aria-label'), 'Sources');
+  assert.equal(await unrelatedLink.getAttribute('title'), 'Sources');
+});
+
 test('entity names stay intact while adjacent status, activity and accessibility chrome translate', async (t) => {
   const browser = await chromium.launch({ channel: 'chromium', headless: true });
   t.after(() => browser.close());
@@ -64,11 +164,19 @@ test('entity names stay intact while adjacent status, activity and accessibility
       <span id="technical-kind">cron</span>
       <span id="revision">Revision 1 · updated 5 сент., 3:16</span>`;
     document.body.insertAdjacentHTML('beforeend', `
+      <div data-slot="task-row" data-issue-id="qa-task">
+        <span data-slot="task-row-title" data-cell-marquee><span class="cell-marquee-viewport"><span id="marquee-title" data-slot="task-row-title-text">Dashboard</span></span></span>
+        <button id="marquee-action">Save</button>
+      </div>
       <a id="agent-breadcrumb" class="truncate" href="/CMP/agents/settings/overview">Settings</a>
       <a href="/CMP/agents/settings/channels"><span id="agent-channels" class="truncate">Channels</span></a>
       <a href="/CMP/agents/settings/overview"><h3 class="truncate">Settings</h3><p id="agent-role-caption" class="text-xs text-muted-foreground truncate">General - Специалист</p></a>
       <span id="assignee-tooltip" class="inline-flex" title="Settings"><span data-slot="avatar">SE</span><span class="truncate">Settings</span></span>
       <div role="menuitem"><span class="min-w-0 flex-1"><span id="company-nested" class="block truncate font-medium leading-(--organization-popover-name-line-height)">Dashboard</span><span class="block truncate text-muted-foreground">CMP</span></span></div>
+      <button data-slot="dropdown-menu-trigger" aria-haspopup="menu" aria-label="Open Dashboard organization switcher">
+        <span class="min-w-0 truncate text-sm font-bold text-foreground"><span data-slot="cell-marquee"><span id="company-trigger-marquee" data-slot="cell-marquee-content">Dashboard</span></span></span>
+      </button>
+      <div role="menuitem"><span class="block truncate font-medium leading-(--organization-popover-name-line-height)"><span data-slot="cell-marquee"><span id="company-entry-marquee" data-slot="cell-marquee-content">Settings</span></span></span></div>
       <div role="menuitem"><span id="company-action" class="min-w-0 flex-1 truncate">Create organization</span></div>
       <a href="/CMP/issues/CMP-1"><span class="max-w-1/2 shrink-0 truncate" id="activity-tooltip" title="Board created"><span>Board</span> <span class="text-muted-foreground">created</span></span></a>
       <div class="paperclip-markdown"><pre><code id="sample-code">Save Dashboard</code><button class="paperclip-markdown-codeblock-action" id="code-copy">Copy</button></pre></div>`);
@@ -86,6 +194,10 @@ test('entity names stay intact while adjacent status, activity and accessibility
   });
   for (const [id, text] of Object.entries({ task: 'Dashboard', agent: 'Settings', 'activity-name': 'Settings', 'agent-breadcrumb': 'Settings', 'company-nested': 'Dashboard', 'sample-code': 'Save Dashboard' })) assert.equal(await page.locator(`#${id}`).innerText(), text);
   assert.equal(await page.locator('#company-action').innerText(), 'Создать организацию');
+  assert.equal(await page.locator('#marquee-title').innerText(), 'Dashboard');
+  assert.equal(await page.locator('#marquee-action').innerText(), 'Сохранить');
+  assert.equal(await page.locator('#company-trigger-marquee').innerText(), 'Dashboard');
+  assert.equal(await page.locator('#company-entry-marquee').innerText(), 'Settings');
   assert.equal(await page.locator('#code-copy').innerText(), 'Копировать');
   assert.equal(await page.locator('#activity-tooltip').getAttribute('title'), 'Совет создал');
   assert.equal(await page.locator('#agent-role-caption').innerText(), 'Универсальный специалист — Специалист');

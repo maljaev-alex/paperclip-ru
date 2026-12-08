@@ -2,8 +2,22 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { loadDictionary } from '../../tools/lib/dictionary.mjs';
-import { patchActivityActorFallbacks, patchAssistantConnectionName, patchAuditActorLabels } from '../../tools/lib/overlay.mjs';
+import { patchActivityActorFallbacks, patchAssistantConnectionName, patchAuditActorLabels, patchBoardChatActors } from '../../tools/lib/overlay.mjs';
 import { activityRowSource } from '../helpers/activity-row-fixture.mjs';
+
+test('board chat translates both actor fallbacks while preserving names returned by the API', () => {
+  const feed = 'a?.name??(e.actorType==="system"?"System":e.actorType==="user"?"Board":e.actorId||"Unknown")';
+  const grouped = 'a?.name??(g.latestEvent.actorType==="system"?"System":g.latestEvent.actorType==="user"?"Board":"Unknown")';
+  const both = `"BoardChat"; (a,e,g) => [${feed},${grouped}]`;
+  const dict = loadDictionary();
+  const patched = patchBoardChatActors(both, dict.exact);
+  const evaluate = vm.runInNewContext(patched);
+  const user = { actorType: 'user' };
+  assert.deepEqual([...evaluate(null, user, { latestEvent: user })], ['Совет', 'Совет']);
+  assert.deepEqual([...evaluate({ name: 'Board' }, user, { latestEvent: user })], ['Board', 'Board']);
+  assert.equal(patchBoardChatActors(feed, dict.exact), feed);
+  assert.equal(patchBoardChatActors(patched, dict.exact), patched);
+});
 
 test('the audit identity localizes only the fallback for each actor type', () => {
   const source = 'function A(e,p){if(p){const l=p;return(0,j.jsx)(I,{name:l?.label??"User",avatarUrl:l?.image??null,size:"sm",className:"font-medium text-foreground"})}const n=e.actorType==="plugin"?"Plugin":e.actorType==="agent"?"Agent":e.actorType==="user"?"User":"System";return(0,j.jsx)(I,{name:n,size:"sm",className:"font-medium text-foreground"})}r(A,"AuditActor")';

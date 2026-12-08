@@ -13,7 +13,12 @@ import { ToolError, assertInside, atomicWriteFile, copyFileAtomic, ensureDir, ha
 import { findServerPackage, listTargets, workPaths } from "./paths.mjs";
 import { loadDictionary, dictionaryStats } from "./dictionary.mjs";
 import { extractOccurrences, applyDictionary } from "./strings.mjs";
-import { buildOverlay, patchIndexHtml, patchInstructionDirtyCompare, patchSkillOverviewNavigation, patchByoAppSidebar, splitByoSidebarChanges, patchActivityActorFallbacks, patchAssistantConnectionName, patchSubscriptionTokenLabels, patchAuditActorLabels, patchCredentialAccessNotice } from "./overlay.mjs";
+import {
+  buildOverlay, patchIndexHtml, patchInstructionDirtyCompare, patchSkillOverviewNavigation,
+  patchByoAppSidebar, splitByoSidebarChanges, patchActivityActorFallbacks, patchAssistantConnectionName,
+  patchSubscriptionTokenLabels, patchAuditActorLabels, patchCredentialAccessNotice, patchSecretCoverageCounts,
+  patchContextualLabels, patchMarketplaceTile, patchBoardChatActors,
+} from "./overlay.mjs";
 import { assessCompatibility, loadCompatibility } from "./compatibility.mjs";
 import { buildManifest, featureList, featuresEqual, inspectManifestFile, liveHash, overlayRel, proveLegacyV2Manifest } from "./manifest.mjs";
 import { classifyFail, classifyState, hasIndexMarker, overlayPathOf } from "./classify.mjs";
@@ -44,7 +49,7 @@ function patchUiBehavior(source, dict) {
   const actors = patchActivityActorFallbacks(byo.code, dict.exact);
   const auditActors = patchAuditActorLabels(actors.code, dict.exact);
   return {
-    code: patchAssistantConnectionName(auditActors),
+    code: patchAssistantConnectionName(patchBoardChatActors(auditActors, dict.exact)),
     dirtyPatched: dirty.patched,
     overviewTabPatched: overview.patched,
     activityActorNamesPatched: actors.patched,
@@ -52,9 +57,10 @@ function patchUiBehavior(source, dict) {
 }
 
 function patchSourceTemplates(source) {
-  // Both signatures refer to original JSX literal arrays, including captions
+  // These signatures refer to original JSX literal arrays, including captions
   // the general dictionary can also translate independently.
-  return patchSubscriptionTokenLabels(patchCredentialAccessNotice(source));
+  const labels = patchContextualLabels(patchSecretCoverageCounts(patchMarketplaceTile(source)));
+  return patchSubscriptionTokenLabels(patchCredentialAccessNotice(labels));
 }
 
 function patchJs(source, dict) {

@@ -15,7 +15,7 @@
 | `lint-dictionary.mjs` | Контекстный lint словарей и контроль warning baseline. |
 | `generate-route-matrix.mjs` | Браузерный обход операторских маршрутов и поверхностей. |
 | `official-gate.mjs` | Изолированный lifecycle и браузерный gate официального npm-релиза. |
-| `recent-stables.mjs` | Получение и проверка stable-версий за заданное окно. |
+| `recent-stables.mjs` | Сверка актуальной stable с npm и справочный список публикаций за заданное окно. |
 | `pack-release.mjs` | Детерминированная сборка ZIP/TAR, manifest и SHA256SUMS. |
 | `run-node-tests.mjs` | Кроссплатформенный запуск glob-наборов Node tests. |
 | `routes.json` | Seed маршрутов для маршрутной матрицы. |

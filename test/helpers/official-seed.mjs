@@ -39,6 +39,8 @@ export async function prepareOfficialInstance(baseUrl) {
     ...(Object.hasOwn(settings, 'enableAgentChat') ? { enableAgentChat: true } : {}),
     ...(Object.hasOwn(settings, 'enableChatConnectors') ? { enableChatConnectors: true } : {}),
     ...(Object.hasOwn(settings, 'enableFastResponses') ? { enableFastResponses: true } : {}),
+    ...(Object.hasOwn(settings, 'enableResponsibilities') ? { enableResponsibilities: true } : {}),
+    ...(Object.hasOwn(settings, 'enableConferenceRoomChat') ? { enableConferenceRoomChat: true } : {}),
     ...(officialAuthenticated() && Object.hasOwn(settings, 'enablePublicMcp') ? { enablePublicMcp: true } : {}),
   };
   await api('/instance/settings/experimental', 'PATCH', requested);

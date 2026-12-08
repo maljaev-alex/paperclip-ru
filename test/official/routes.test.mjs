@@ -48,7 +48,12 @@ test('official operator routes, reloads, responsive layout and composer', async 
     }
     const userText = 'Dashboard Save Delete — user draft  \n{"status":"todo"}\n';
     const draft = async (target, translated) => {
-      await target.getByRole('button', { name: translated ? /^Новая задача$/ : /^New (?:task|issue)$/i }).click();
+      const newTask = target.getByRole('button', { name: translated ? /^Новая задача$/ : /^New (?:task|issue)$/i });
+      // The Coordinator also adds an icon shortcut beside Tasks with the same accessible name.
+      const composerTrigger = stableAtLeast(version, '2026.1207.0')
+        ? newTask.and(target.locator('.coordinator-sidebar .design-sidebar-new-task'))
+        : newTask;
+      await composerTrigger.click();
       // October's New task dialog uses the native rich MarkdownEditor. Older
       // releases and its fallback still use a textarea.
       const composer = target.locator('[role="dialog"] textarea, [role="dialog"] [contenteditable="true"]').filter({ visible: true }).first();

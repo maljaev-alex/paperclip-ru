@@ -27,9 +27,12 @@ CSS classes, storage keys, brands and model names.
 | OS | Windows and Linux; macOS is experimental |
 | Node for this tool | 20+ |
 | Node for current Paperclip | 24.11+ (upstream requirement) |
-| Paperclip | Every verified stable release from the last 30 days; see the exact compatibility matrix. Canary, nightly and commit builds are unsupported |
+| Paperclip | The compatibility matrix lists the current npm stable and previously verified builds. Canary, nightly and commit builds are unsupported |
 
 See the [compatibility matrix](docs/COMPATIBILITY.md) for exact versions and test scope.
+
+Paperclip **2026.1207.0** requires **paperclip-ru v1.0.6** or later.
+The official build passed 89 distinct authenticated routes in each panel mode.
 
 Paperclip **2026.1106.0** and **2026.1023.0** require **paperclip-ru v1.0.5** or later.
 Paperclip **2026.1012.0** and **2026.1005.0** require **paperclip-ru v1.0.4** or later.
@@ -51,18 +54,18 @@ for these September versions.
 Windows PowerShell:
 
 ```powershell
-Get-FileHash .\paperclip-ru-1.0.5.zip -Algorithm SHA256
+Get-FileHash .\paperclip-ru-1.0.6.zip -Algorithm SHA256
 # Compare with the matching line in SHA256SUMS before extraction.
 # Run from the verified bootstrap directory:
-.\scripts\install.ps1 -Version 1.0.5 -SourceDir "<distDir>" -NonInteractive -Json -ServerDir "<serverDir>"
+.\scripts\install.ps1 -Version 1.0.6 -SourceDir "<distDir>" -NonInteractive -Json -ServerDir "<serverDir>"
 ```
 
 POSIX:
 
 ```bash
-grep " paperclip-ru-1.0.5.tar.gz$" SHA256SUMS | sha256sum -c -
+grep " paperclip-ru-1.0.6.tar.gz$" SHA256SUMS | sha256sum -c -
 # Run from the verified bootstrap directory:
-./scripts/install.sh --version 1.0.5 --source-dir "$dist_dir" --non-interactive --json --server-dir "$server_dir"
+./scripts/install.sh --version 1.0.6 --source-dir "$dist_dir" --non-interactive --json --server-dir "$server_dir"
 ```
 
 The default installation is `%LOCALAPPDATA%\paperclip-ru` on Windows and

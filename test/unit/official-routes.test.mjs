@@ -58,6 +58,52 @@ test('October audits reach new forms and reject a silent redirect away from an e
   assert.equal(officialRoutePlan({ version: '2026.1005.0', seed, settings, authenticated: true }).extraRoutes.some(r => r.endsWith('/assistant-connection')), false);
 });
 
+test('December audits reach Marketplace detail, Reviews and the experimental Board', () => {
+  const decemberSettings = { ...settings, enableResponsibilities: true, enableConferenceRoomChat: true };
+  const legacy = officialRoutePlan({ version: '2026.1106.0', seed, settings });
+  const december = officialRoutePlan({ version: '2026.1207.0', seed, settings: decemberSettings });
+  for (const [route, finalPath] of [
+    ['/QA', '/QA/responsibilities'],
+    ['/QA/board-chat', '/QA/board-chat'],
+    ['/QA/apps/review', '/QA/apps/review'],
+    ['/QA/apps/browse', '/QA/apps'],
+    ['/QA/apps/category/developer', '/QA/apps/category/developer'],
+    ['/QA/apps/plugin/github-code-review-bot', '/QA/apps/plugin/github-code-review-bot'],
+    ['/QA/company/settings/environments', '/QA/company/settings/instance/environments'],
+    ['/QA/agents/agent-id/instructions', '/QA/agents/agent-id/identity'],
+    ['/QA/projects/project-id', '/QA/projects/project-key/issues'],
+  ]) {
+    assert.ok(december.extraRoutes.includes(route), route);
+    assert.deepEqual(december.destinations.find(entry => entry.route === route), { route, finalPath });
+  }
+  assert.deepEqual(december.destinations.find(entry => entry.route === '/QA/company/export'),
+    { route: '/QA/company/export', finalPath: '/QA/company/export/files/README.md' });
+  for (const [tab, view] of [['mine', 'mine'], ['unread', 'unread'], ['blocked', 'blocked'], ['all', 'everything']]) {
+    const route = `/QA/inbox/${tab}`;
+    assert.deepEqual(december.destinations.find(entry => entry.route === route), { route, finalPath: '/QA/issues', finalSearch: `?view=${view}` });
+    assert.ok(!legacy.destinations.some(entry => entry.route === route));
+  }
+  const matrix = { routes: december.destinations.map(entry => ({ ...entry })) };
+  assertOfficialRouteDestinations(matrix, december);
+  matrix.routes.find(entry => entry.route === '/QA/inbox/unread').finalSearch = '?view=mine';
+  assert.throws(() => assertOfficialRouteDestinations(matrix, december), /intended view/);
+  assert.ok(legacy.extraRoutes.includes('/QA/issues?view=board'));
+  assert.ok(december.extraRoutes.includes('/QA/issues?view=all'));
+  assert.ok(!december.extraRoutes.includes('/QA/issues?view=board'));
+  for (const [tab, canonical, previous] of [['runs', 'runs', '/activity/runs'], ['audit', 'activity', '/activity'], ['budget', 'budgets', '/activity/budgets']]) {
+    const route = `/QA/agents/agent-id/${tab}`;
+    assert.equal(december.destinations.find(entry => entry.route === route).finalPath, `/QA/agents/agent-id/${canonical}`);
+    assert.equal(legacy.destinations.find(entry => entry.route === route).finalPath, `/QA${previous}`);
+  }
+  assert.ok(!legacy.extraRoutes.includes('/QA/apps/category/developer'));
+  assert.throws(() => officialRoutePlan({
+    version: '2026.1207.0', seed, settings: { ...decemberSettings, enableResponsibilities: false },
+  }), /must enable Responsibilities/);
+  assert.throws(() => officialRoutePlan({
+    version: '2026.1207.0', seed, settings: { ...decemberSettings, enableConferenceRoomChat: false },
+  }), /must enable Conference Room Chat/);
+});
+
 test('assistant diagnostics cannot stand in for artifact validation or pass an entirely skipped older release', () => {
   validateOfficialBrowserSuite({ version: '2026.1012.0', browserSuite: 'assistant-connection' });
   validateOfficialBrowserSuite({ version: '2026.1005.0', browserSuite: 'all', artifact: true });
