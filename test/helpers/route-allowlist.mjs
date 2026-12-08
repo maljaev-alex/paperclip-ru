@@ -28,6 +28,43 @@ const catalogTerms = new Map([
   ['Make', ['Make']],
   ['Parallel Search', ['Parallel Search', 'Parallel']],
 ]);
+// Provider slugs and exact names from the official app definitions and
+// aggregator catalog. These terms only apply to matching Marketplace cards.
+const marketplaceProducts = new Map([
+  ['0codekit', '0CodeKit'], ['1password', '1Password'], ['21risk', '21risk'], ['2chat', '2chat'],
+  ['44api', '44API'], ['7shifts', '7shifts'], ['ably', 'Ably'], ['abstract', 'Abstract'],
+  ['abuselpdb', 'AbuseIPDB'], ['agility-cms', 'Agility CMS'], ['ahrefs', 'Ahrefs'],
+  ['algolia', 'Algolia'], ['amplitude', 'Amplitude'], ['anchor-browser', 'Anchor Browser'],
+  ['android-texter', 'Android Texter'], ['anthropic', 'Anthropic (Claude)'],
+  ['antigravity', 'Antigravity'], ['api-bible', 'API.Bible'], ['api-labz', 'API Labz'],
+  ['api-ninjas', 'API Ninjas'], ['api-sports', 'API-Sports'], ['api2pdf', 'API2PDF'],
+  ['apiflash', 'Apiflash'], ['apiframe', 'Apiframe'], ['apify', 'Apify'], ['apilio', 'Apilio'],
+  ['apiverve', 'Apiverve'], ['arcade-engine-api', 'Arcade Engine'], ['asin-data-api', 'ASIN Data'],
+  ['audioscrape-mcp', 'Audioscrape'], ['aws', 'AWS'], ['aws-marketplace-mcp', 'AWS Marketplace'],
+  ['azure-monitor-activity-log', 'Azure Monitor Activity Log'], ['baremetrics', 'Baremetrics'],
+  ['bedrock', 'Amazon Bedrock'], ['bitbucket', 'Bitbucket'], ['brightdata', 'Bright Data'], ['browser-tool', 'Browser Tool'],
+  ['browser-use', 'Browser Use'], ['browseract', 'BrowserAct'], ['browserbase-mcp', 'Browserbase'],
+  ['browserless', 'Browserless'], ['bsc-designer', 'BSC Designer'], ['btcpay-server', 'BTCPay Server'],
+  ['bug-recorder', 'Bug Recorder'], ['bugbug', 'Bugbug'], ['bugherd', 'Bugherd'], ['bugsnag', 'Bugsnag'],
+  ['buildkite', 'Buildkite'], ['canva', 'Canva'], ['cashfree-payments-mcp', 'Cashfree Payments'],
+  ['chat-completions-api', 'Chat Completions API'], ['circleback', 'Circleback'],
+  ['circleci', 'CircleCI'], ['cloud-pdf', 'CloudPDF'], ['cloudcart', 'Cloudcart'],
+  ['cloudconvert', 'CloudConvert'], ['cloudflare-api-key', 'Cloudflare Api Key'],
+  ['cloudflare-browser-rendering', 'Cloudflare Browser Rendering'], ['cloudlayer', 'Cloudlayer'],
+  ['cloudpress', 'Cloudpress'], ['coinbase', 'Coinbase'], ['coinbase-wallet-mcp', 'Coinbase Wallet'],
+  ['coingecko', 'CoinGecko'], ['coinmarketcal', 'CoinMarketCal'], ['coinmarketcap', 'CoinMarketCap'],
+  ['ditto', 'Ditto'], ['gauge', 'Gauge'], ['make', 'Make'], ['messages-api', 'Messages API'],
+  ['parallel-search', 'Parallel Search'], ['speko', 'Speko'], ['supabase', 'Supabase'], ['superagent', 'Superagent'],
+  ['tailscale', 'Tailscale'], ['tavily', 'Tavily'], ['unikraft', 'Unikraft'], ['vercel', 'Vercel'],
+  ['windsor-ai', 'Windsor.ai'],
+]);
+// Product and technical terms in the official descriptions of specific cards.
+const marketplaceDescriptionTerms = new Map([
+  ['antigravity', ['Gemini']],
+  ['supabase', ['Edge Functions']],
+  ['unikraft', ['Unikraft Cloud']],
+  ['windsor-ai', ['CRM']],
+]);
 const upstreamSkills = new Set(['paperclip', 'paperclip-board', 'paperclip-converting-plans-to-tasks', 'paperclip-create-agent', 'para-memory-files', 'paperclipai/paperclip/paperclip', 'paperclipai', 'agentmail', 'first-task', 'slack']);
 // This is the shipped skill's description, consumed by agents as content.
 // Preserve its bytes and accept it only in the observed skill-card surfaces.
@@ -35,6 +72,8 @@ const firstTaskDescription = "Guide the user's first Paperclip task when its des
 const bundledSkillDescriptions = new Map([
   ['complain', 'Autonomously yeet a brief, unstructured complaint about agent tooling or doing agent work. Preserve the raw voice. Submit proactively without permission, preview, or announcement, then continue the primary task.'],
   ['suggestion-box', 'Quietly suggest a concrete improvement after observing material, generalizable friction in agent work. Submit proactively without permission, preview, or announcement, then continue the primary task.'],
+  ['paperclip-board', 'Manage a Paperclip company as a board member via chat. Use when the user wants onboarding, company or agent management, approvals, task monitoring, cost oversight, work product review, or help finding things in the Paperclip web UI.'],
+  ['paperclip-lite', 'Coordinate on Paperclip channels, queues, and tasks using the `pc` CLI without raw curl boilerplate. Use for external coding agents (Claude Code, Codex, OpenCode, Gemini) reading threads, posting updates, claiming pooled tasks, renewing/completing fenced leases, and waiting on events.'],
 ]);
 const upstreamContentNames = new Set(['Reflection Coach', 'Summarizer', 'Refresh stale summary slots',
   'Review recent agent trajectories for coaching proposals']);
@@ -76,6 +115,7 @@ const auditEventCodes = new Set([
   'mcp.connection_authorized', 'mcp.connection_revoked', 'agent.identity.created', 'primary_agent.initialized',
   'issue.document_created', 'issue.created', 'issue.read_marked', 'issue.conversation_opened',
   'company.updated', 'company.created', 'project.created', 'agent.paused', 'agent.created', 'budget.policy_upserted',
+  'project.updated', 'agent.updated', 'issue.updated', 'workspace_preferences.updated',
 ]);
 
 export function classifyEnglish(candidate, { companyPrefixes = [], userValues = [], assistantClientNames = [], activityActors = [] } = {}) {
@@ -86,7 +126,10 @@ export function classifyEnglish(candidate, { companyPrefixes = [], userValues = 
   const companySkills = /^\/[^/]+\/skills(?:\/studio)?\/?$/.test(route);
   const skillStudio = /^\/[^/]+\/skills\/studio\/?$/.test(route);
   const agentSkills = /^\/[^/]+\/agents\/[^/]+\/skills\/?$/.test(route);
-  const agentDashboard = /^\/[^/]+\/agents\/[^/]+\/dashboard\/?$/.test(route);
+  const agentDashboard = /^\/[^/]+\/agents\/[^/]+\/(?:dashboard|overview)\/?$/.test(route);
+  if (value === 'Google Antigravity' && candidate.surface === true && !candidate.attribute && candidate.tag === 'SPAN'
+      && candidate.context === 'adapter-option-name' && candidate.adapterKey === 'antigravity_runtime'
+      && /^\/[^/]+\/agents\/[^/]+\/(?:configuration|runtime)\/?$/.test(route)) return 'adapter-product-name';
   if (/^\/[^/]+\/company\/settings\/connections\/?$/.test(route)) {
     if ((value === 'GPT-6 Luna' || value === 'Jev 1.13') && candidate.tag === 'SPAN' && !candidate.attribute
       && hasClasses('mt-1', 'block', 'text-xs', 'text-muted-foreground')) return 'decision-model-display-name';
@@ -98,11 +141,18 @@ export function classifyEnglish(candidate, { companyPrefixes = [], userValues = 
   const appTerms = catalog ? catalogTerms.get(candidate.appName) : undefined;
   if (appTerms && candidate.context === 'app-catalog-heading' && candidate.tag === 'H2' && !candidate.attribute
       && value === candidate.appName) return 'catalog-product-name';
+  const marketRoute = /^\/[^/]+\/apps(?:\/(?:connections|browse|(?:category|plugin)\/[a-z0-9-]+))?\/?$/.test(route);
+  const marketProduct = marketRoute ? marketplaceProducts.get(candidate.appSlug) : undefined;
+  const marketName = marketProduct === candidate.appName ? marketProduct : undefined;
+  if (marketName && candidate.context === 'app-marketplace-name' && candidate.tag === 'BUTTON'
+      && (!candidate.attribute || candidate.attribute === 'title') && value === marketName) return 'catalog-product-name';
   if (bundledSkillDescriptions.has(value)) {
     if (candidate.attribute) return null;
     if (companySkills && candidate.tag === 'DIV' && hasClasses('truncate', 'font-mono', 'font-medium', 'text-foreground')
       || agentSkills && candidate.tag === 'SPAN' && hasClasses('truncate', 'font-medium', 'text-foreground')
-      || agentDashboard && candidate.context === 'assigned-skill-badge' && candidate.tag === 'SPAN' && hasClasses('rounded-full', 'bg-secondary', 'text-secondary-foreground')
+      || agentDashboard && candidate.context === 'assigned-skill-badge' && candidate.tag === 'SPAN'
+        && (hasClasses('rounded-full', 'bg-secondary', 'text-secondary-foreground')
+          || hasClasses('rounded-md', 'bg-(--agent-detail-tile-chip)', 'text-muted-foreground'))
       || skillStudio && candidate.context === 'skill-studio-landing-name' && candidate.tag === 'SPAN' && hasClasses('truncate', 'text-sm', 'font-medium')
       || /^\/[^/]+\/skills\/studio(?:\/new)?\/?$/.test(route) && candidate.context === 'skill-picker-identifier' && candidate.tag === 'SPAN' && hasClasses('truncate')) {
       return 'upstream-skill-identifier';
@@ -112,7 +162,7 @@ export function classifyEnglish(candidate, { companyPrefixes = [], userValues = 
   if ((companySkills || agentSkills) && candidate.context === 'skill-summary' && candidate.tag === 'P' && !candidate.attribute
     && bundledSkillDescriptions.get(candidate.skillId) === value) return 'upstream-skill-description';
   if (agentSkills && candidate.tag === 'BUTTON' && candidate.attribute === 'aria-label' && hasClasses('rounded-full', 'border-2')
-    && /^(?:Включить|Отключить) (?:complain|suggestion-box)$/.test(value)) return 'translated-skill-toggle';
+    && /^(?:Включить|Отключить) (?:complain|suggestion-box|paperclip-lite)$/.test(value)) return 'translated-skill-toggle';
   if (agentDashboard && candidate.context === 'agent-identity-key' && candidate.tag === 'SPAN' && !candidate.attribute
     && hasClasses('font-mono', 'text-sm') && /^sha256:[A-Za-z0-9_-]{12}…?$/.test(value)) return 'public-key-fingerprint';
   if (candidate.context === 'assistant-client-name' && assistantClientNames.includes(value)) return 'seeded-assistant-client-name';
@@ -137,6 +187,10 @@ export function classifyEnglish(candidate, { companyPrefixes = [], userValues = 
     if (value === 'user_preference' && candidate.context === 'audit-entity-type'
       && hasClasses('text-muted-foreground')) return 'audit-entity-type';
   }
+  if (value === 'Tailscale' && /^\/[^/]+\/apps\/tailscale\/?$/.test(route)
+      && ['H1', 'SPAN'].includes(candidate.tag) && (!candidate.attribute || candidate.attribute === 'aria-label' || candidate.attribute === 'title')) {
+    return 'integration-product-name';
+  }
   if (/[\u0400-\u04ff]/.test(value)) {
     // A translated sentence may contain a brand or a filename, but arbitrary
     // English fragments in the same sentence must still fail the audit.
@@ -145,7 +199,7 @@ export function classifyEnglish(candidate, { companyPrefixes = [], userValues = 
       .replace(/\/(?:[^\s/]+\/)+[^\s]*/g, '');
     const allowed = [...brands, ...ids, ...files, ...searches, ...integrations, ...upstreamSkills, ...upstreamContentNames, ...userValues,
       ...modelNames, ...secretStores,
-      'Enter', 'Chrome', 'Claude Desktop', 'Paperclip Labs', 'CSV', 'README', 'markdown', 'gzip', 'zip',
+      'Enter', 'Alt', 'Shift+Enter', 'Command/Ctrl+Enter', 'Chrome', 'Claude Desktop', 'Paperclip Labs', 'CSV', 'README', 'markdown', 'gzip', 'zip',
       'EE', 'KEY', 'GH_TOKEN', 'PAPERCLIP_*', '--verbose', '--foo=bar', 'pnpm dev:once', 'ASD-STE100', 'Summarizer', 'production', 'PARA',
       // Latin fragments that stay literal inside an otherwise translated
       // sentence: an identifier label, the package manager name and the
@@ -154,9 +208,19 @@ export function classifyEnglish(candidate, { companyPrefixes = [], userValues = 
       'Postgres', 'SQL', 'LAN', 'VPN', 'HEX', 'slug',
       'Drive', 'Calendar', 'Chat', 'Authorization', 'Pro',
       'AWS', 'Copilot', 'Meta Muse', 'Git', 'Google Search Console', 'Bing Webmaster',
-      'Cmd/Ctrl', 'project', 'workspaces-overview', 'project-workspace', 'reflection-coach', 'summarize-status'];
+      'Cmd/Ctrl', 'project', 'workspaces-overview', 'project-workspace', 'reflection-coach', 'summarize-status',
+      'Tailscale', 'PR', '$NAME', 'MCP Tasks', 'Google Antigravity', '/swarm'];
     if (appTerms && candidate.context === 'app-catalog-chrome') allowed.push(...appTerms);
-    if (/^\/[^/]+\/company\/settings\/instance\/experimental\/?$/.test(route)) allowed.push('Dot');
+    if (marketName && candidate.context === 'app-marketplace-chrome') {
+      allowed.push(marketName);
+      if (candidate.tag === 'P' && !candidate.attribute && hasClasses('line-clamp-2', 'text-muted-foreground')) {
+        allowed.push(...(catalogTerms.get(marketName) || []), ...(marketplaceDescriptionTerms.get(candidate.appSlug) || []));
+      }
+    }
+    if (/^\/[^/]+\/company\/settings\/instance\/experimental\/?$/.test(route)) allowed.push('Dot', 'Cloud', 'GPT-6 Luna', 'CI');
+    if (candidate.tag === 'TIME' && ['aria-label', 'title'].includes(candidate.attribute)) {
+      remainder = remainder.replace(/\b(?:GMT|UTC)[+-]\d{1,2}(?::\d{2})?$/, '');
+    }
     for (const token of allowed.sort((a, b) => b.length - a.length)) {
       const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       remainder = remainder.replace(new RegExp(`(?<![A-Za-z0-9_])${escaped}(?![A-Za-z0-9_])`, 'g'), '');

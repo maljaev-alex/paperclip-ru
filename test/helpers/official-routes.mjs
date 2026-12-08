@@ -24,8 +24,9 @@ export function officialRoutePlan({ version, seed, settings, authenticated = fal
   const project = `${prefix}/projects/${seed.project.id}`;
   const agentRef = `${prefix}/agents/${encodeURIComponent(seed.agent.urlKey || seed.agent.id)}`;
   const projectRef = `${prefix}/projects/${encodeURIComponent(seed.project.urlKey || seed.project.id)}`;
+  const coordinatorWorkspace = stableAtLeast(version, '2026.1207.0');
   const extraRoutes = [
-    `${prefix}/issues?view=board`, `${prefix}/issues/${seed.issues[0].identifier}`, project,
+    `${prefix}/issues?view=${coordinatorWorkspace ? 'all' : 'board'}`, `${prefix}/issues/${seed.issues[0].identifier}`, project,
     ...['dashboard', 'instructions', 'skills', 'configuration', 'secrets', 'tools', 'runs', 'audit', 'budget'].map(tab => `${agent}/${tab}`),
   ];
   const destinations = [];
@@ -66,8 +67,8 @@ export function officialRoutePlan({ version, seed, settings, authenticated = fal
     for (const [tab, target] of [['dashboard', 'overview'], ['configuration', 'runtime']]) {
       destinations.push({ route: `${agent}/${tab}`, finalPath: `${agentRef}/${target}` });
     }
-    for (const [tab, target] of [['runs', '/activity/runs'], ['audit', '/activity'], ['budget', '/activity/budgets']]) {
-      destinations.push({ route: `${agent}/${tab}`, finalPath: `${prefix}${target}` });
+    for (const [tab, agentTab, activityPath] of [['runs', 'runs', '/activity/runs'], ['audit', 'activity', '/activity'], ['budget', 'budgets', '/activity/budgets']]) {
+      destinations.push({ route: `${agent}/${tab}`, finalPath: coordinatorWorkspace ? `${agentRef}/${agentTab}` : `${prefix}${activityPath}` });
     }
   }
 
@@ -81,6 +82,26 @@ export function officialRoutePlan({ version, seed, settings, authenticated = fal
     destinations.push({ route: `${prefix}/apps/gateways`, finalPath: `${prefix}/apps/gateways` });
   }
   if (stableAtLeast(version, '2026.1106.0')) requireRoute(`${prefix}/activity/commentary`);
+  if (coordinatorWorkspace) {
+    assert.equal(settings?.enableResponsibilities, true, 'December QA must enable Responsibilities');
+    assert.equal(settings?.enableConferenceRoomChat, true, 'December QA must enable Conference Room Chat');
+    for (const route of [
+      '/responsibilities', '/board-chat', '/apps', '/apps/review', '/apps/tailscale',
+      '/apps/category/developer', '/apps/plugin/github-code-review-bot', '/apps/advanced/paste-config',
+      '/company/settings/instance/experimental',
+    ]) requireRoute(`${prefix}${route}`);
+    requireRoute(prefix, `${prefix}/responsibilities`);
+    requireRoute(`${prefix}/apps/browse`, `${prefix}/apps`);
+    requireRoute(`${prefix}/company/settings/environments`, `${prefix}/company/settings/instance/environments`);
+    for (const [tab, view] of [['mine', 'mine'], ['unread', 'unread'], ['blocked', 'blocked'], ['all', 'everything']]) {
+      destinations.push({ route: `${prefix}/inbox/${tab}`, finalPath: `${prefix}/issues`, finalSearch: `?view=${view}` });
+    }
+    destinations.push(
+      { route: `${agent}/instructions`, finalPath: `${agentRef}/identity` },
+      { route: project, finalPath: `${projectRef}/issues` },
+      { route: `${prefix}/company/export`, finalPath: `${prefix}/company/export/files/README.md` },
+    );
+  }
   return { extraRoutes, destinations };
 }
 
@@ -89,6 +110,9 @@ export function assertOfficialRouteDestinations(matrix, plan) {
     const actual = matrix.routes.find(entry => entry.route === expected.route);
     assert.ok(actual, `The mandatory route was not audited: ${expected.route}`);
     assert.equal(actual.finalPath, expected.finalPath, `The intended surface must be reached: ${expected.route}`);
+    if (expected.finalSearch !== undefined) {
+      assert.equal(actual.finalSearch, expected.finalSearch, `The intended view must be reached: ${expected.route}`);
+    }
   }
 }
 

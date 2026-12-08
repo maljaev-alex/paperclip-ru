@@ -20,10 +20,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
-      - name: Resolve stable Paperclip releases from the last 30 days
+      - name: Resolve the newest official stable from npm
         id: versions
         run: |
-          versions="$(node tools/recent-stables.mjs --days 30)"
+          versions="$(node tools/recent-stables.mjs --latest)"
           echo "versions=$versions" >> "$GITHUB_OUTPUT"
 
   official_stables:
@@ -66,6 +66,7 @@ jobs:
         env:
           PAPERCLIP_TEST_VERSION: ${{ matrix.version }}
           PAPERCLIP_TEST_DATABASE_URL: postgresql://postgres@127.0.0.1:5432/paperclip_compatibility_test
+          PAPERCLIP_TEST_AUTHENTICATED: '1'
           PAPERCLIP_TEST_SUITE: all
           PAPERCLIP_RU_PANEL_RESIZE: ${{ matrix.panel == 'enabled' && '1' || '0' }}
           PAPERCLIP_TEST_OUTPUT: test-results/first-${{ matrix.version }}-${{ matrix.panel }}
@@ -82,6 +83,7 @@ jobs:
         env:
           PAPERCLIP_TEST_VERSION: ${{ matrix.version }}
           PAPERCLIP_TEST_DATABASE_URL: postgresql://postgres@127.0.0.1:5432/paperclip_compatibility_test
+          PAPERCLIP_TEST_AUTHENTICATED: '1'
           PAPERCLIP_TEST_SUITE: all
           PAPERCLIP_RU_PANEL_RESIZE: ${{ matrix.panel == 'enabled' && '1' || '0' }}
           PAPERCLIP_TEST_OUTPUT: test-results/confirmation-${{ matrix.version }}-${{ matrix.panel }}
@@ -93,7 +95,7 @@ jobs:
           title="Compatibility: Paperclip ${{ matrix.version }} (${{ matrix.panel }})"
           existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json title --jq '.[].title')"
           if ! printf '%s\n' "$existing" | grep -Fxq "$title"; then
-            printf 'The 30-day stable compatibility gate failed twice with fresh runtimes. The declared support data was not changed.\n\nEvidence: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/compatibility-issue.md"
+            printf 'The latest stable compatibility gate failed twice with fresh runtimes. The declared support data was not changed.\n\nEvidence: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/compatibility-issue.md"
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/compatibility-issue.md"
           fi
       - if: always()

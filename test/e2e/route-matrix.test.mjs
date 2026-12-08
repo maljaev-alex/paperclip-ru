@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { generateRouteMatrix, waitForRouteContent, readRouteAuditState } from "../../tools/generate-route-matrix.mjs";
+import { ensureBoardView, generateRouteMatrix, waitForRouteContent, readRouteAuditState } from "../../tools/generate-route-matrix.mjs";
 import { buildCoverageReport } from "../../tools/lib/coverage.mjs";
 import { chromium } from "playwright";
 import { classifyEnglish } from '../helpers/route-allowlist.mjs';
@@ -31,6 +31,37 @@ test("route audit waits for asynchronous content and fails on a stuck loading sh
 
     await page.evaluate(() => { document.title = 'Paperclip'; });
     await assert.rejects(waitForRouteContent(page, { timeout: 100 }), /Timeout/);
+  } finally {
+    await browser.close();
+  }
+});
+
+test('route audit selects the board and verifies a visible card after reload', async () => {
+  const browser = await chromium.launch({ headless: true, channel: 'chromium' });
+  try {
+    const page = await browser.newPage();
+    await page.route('http://127.0.0.1/**', route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: `
+      <button aria-pressed="false">Board view</button>
+      <main><button id="board" aria-pressed="false" aria-label="Board view"></button><button>Board view</button></main>
+      <script>
+        window.clicks = 0;
+        document.getElementById('board').onclick = event => {
+          window.clicks++;
+          event.target.setAttribute('aria-label', '\u0414\u043e\u0441\u043a\u0430');
+          event.target.setAttribute('aria-pressed', 'true');
+          setTimeout(() => document.querySelector('main').insertAdjacentHTML('beforeend',
+            '<div role="button" class="cursor-grab">Task card</div>'), 100);
+        };
+      </script>` }));
+    await page.goto('http://127.0.0.1/CMP/issues?view=all');
+    await ensureBoardView(page);
+    await ensureBoardView(page);
+    assert.equal(await page.evaluate(() => window.clicks), 1, 'A selected board must not be toggled off');
+    await page.reload();
+    await ensureBoardView(page);
+    assert.equal(await page.evaluate(() => window.clicks), 1, 'Reloaded list views opt back into the board');
+    await page.locator('.cursor-grab').evaluate(card => { card.hidden = true; });
+    await assert.rejects(ensureBoardView(page, { timeout: 150 }), /Timeout/);
   } finally {
     await browser.close();
   }

@@ -42,13 +42,14 @@ test('only the observed raw codes and types pass in their technical audit contex
   const context = { route: '/CMP/activity', tag: 'SPAN', className: 'font-mono text-(length:--text-micro) opacity-70', context: 'audit-event-code' };
   for (const value of ['mcp.connection_authorized', 'mcp.connection_revoked', 'agent.identity.created', 'primary_agent.initialized',
     'issue.document_created', 'issue.created', 'issue.read_marked', 'issue.conversation_opened', 'company.updated', 'company.created',
-    'project.created', 'agent.paused', 'agent.created', 'budget.policy_upserted']) {
+      'project.created', 'agent.paused', 'agent.created', 'budget.policy_upserted', 'project.updated', 'agent.updated', 'issue.updated',
+      'workspace_preferences.updated']) {
     assert.equal(classifyEnglish({ ...context, value }), 'audit-event-code');
     for (const change of [{ route: '/CMP/dashboard' }, { tag: 'H2' }, { className: 'font-mono' }, { attribute: 'title' }, { context: undefined }]) {
       assert.equal(classifyEnglish({ ...context, ...change, value }), null);
     }
   }
-  for (const value of ['mcp.connection_other', 'mcp_connection', 'mcp connection revoked', 'issue.updated', 'issue.created - failed']) {
+  for (const value of ['mcp.connection_other', 'mcp_connection', 'mcp connection revoked', 'issue.deleted', 'issue.created - failed']) {
     assert.equal(classifyEnglish({ ...context, value }), null);
   }
   const entity = { ...context, value: 'user_preference', context: 'audit-entity-type', className: 'text-muted-foreground' };
@@ -97,6 +98,10 @@ test('bundled skill identities, exact instructional text and public-key fingerpr
   const landing = { ...option, route: '/CMP/skills/studio', className: 'truncate text-sm font-medium', context: 'skill-studio-landing-name' };
   assert.equal(classifyEnglish(landing), 'upstream-skill-identifier');
   assert.equal(classifyEnglish({ ...landing, context: undefined }), null);
+  const overviewBadge = { ...skill, route: '/CMP/agents/key/overview', context: 'assigned-skill-badge', tag: 'SPAN',
+    className: 'inline-flex rounded-md bg-(--agent-detail-tile-chip) text-muted-foreground' };
+  assert.equal(classifyEnglish(overviewBadge), 'upstream-skill-identifier');
+  assert.equal(classifyEnglish({ ...overviewBadge, context: undefined }), null);
   const description = { route: '/CMP/skills', tag: 'P', context: 'skill-summary', skillId: 'complain', value: 'Autonomously yeet a brief, unstructured complaint about agent tooling or doing agent work. Preserve the raw voice. Submit proactively without permission, preview, or announcement, then continue the primary task.' };
   assert.equal(classifyEnglish(description), 'upstream-skill-description');
   assert.equal(classifyEnglish({ ...description, route: '/CMP/costs' }), null);
@@ -108,6 +113,65 @@ test('bundled skill identities, exact instructional text and public-key fingerpr
   assert.equal(classifyEnglish({ ...key, route: '/CMP/agents/key/configuration' }), null);
   assert.equal(classifyEnglish({ ...key, value: 'sha256:Invalid text' }), null);
   assert.equal(classifyEnglish({ ...key, attribute: 'title' }), null);
+});
+
+test('new Marketplace product names require an exact catalog pair and title control', () => {
+  const name = { route: '/CMP/apps/category/developer', tag: 'BUTTON', context: 'app-marketplace-name',
+    value: 'Browser Tool', appName: 'Browser Tool', appSlug: 'browser-tool' };
+  assert.equal(classifyEnglish(name), 'catalog-product-name');
+  assert.equal(classifyEnglish({ ...name, attribute: 'title' }), 'catalog-product-name');
+  for (const change of [{ appSlug: 'browser-use' }, { appName: 'Browser Use' }, { tag: 'H3' },
+    { attribute: 'aria-label' }, { context: 'app-marketplace-chrome' }, { route: '/CMP/issues' }, { value: 'Browser Tool unavailable' }]) {
+    assert.equal(classifyEnglish({ ...name, ...change }), null);
+  }
+  const chrome = { ...name, context: 'app-marketplace-chrome', attribute: 'aria-label' };
+  assert.equal(classifyEnglish({ ...chrome, value: 'Подключить Browser Tool' }), 'translated-text-with-known-name');
+  assert.equal(classifyEnglish({ ...chrome, appSlug: 'other', value: 'Подключить Browser Tool' }), null);
+  assert.equal(classifyEnglish({ ...chrome, value: 'Подключить Browser Tool unavailable' }), null);
+  assert.equal(classifyEnglish({ ...chrome, value: 'Connect Browser Tool' }), null);
+  assert.equal(classifyEnglish({ ...name, value: 'Local endpoint', appName: 'Local endpoint', appSlug: 'local-endpoint' }), null);
+});
+
+test('catalog description terms pass only inside the corresponding translated description', () => {
+  for (const [appSlug, appName, value] of [
+    ['bedrock', 'Amazon Bedrock', 'Используйте Claude через Amazon Bedrock с ключом API Bedrock и регионом AWS.'],
+    ['antigravity', 'Antigravity', 'Подключайте учётные записи Antigravity или ключи API Gemini.'],
+    ['supabase', 'Supabase', 'Развёртывайте Edge Functions в Supabase.'],
+    ['windsor-ai', 'Windsor.ai', 'Запрашивайте данные CRM через Windsor.ai.'],
+    ['unikraft', 'Unikraft', 'Управляйте установками Unikraft Cloud.'],
+  ]) {
+    const card = { route: '/CMP/apps/category/developer', tag: 'P', className: 'line-clamp-2 text-muted-foreground',
+      context: 'app-marketplace-chrome', value, appSlug, appName };
+    assert.equal(classifyEnglish(card), 'translated-text-with-known-name');
+    for (const change of [{ tag: 'BUTTON' }, { className: 'text-muted-foreground' }, { attribute: 'title' },
+      { appSlug: 'make' }, { route: '/CMP/issues' }, { value: value + ' unavailable' }]) {
+      assert.equal(classifyEnglish({ ...card, ...change }), null);
+    }
+  }
+});
+
+test('technical names are allowed inside translated prose and only as their exact tokens', () => {
+  for (const value of ['Нажмите Alt', 'Переключить отправку по Command/Ctrl+Enter',
+    'Введите $NAME', 'Поддержка MCP Tasks', 'Групповой режим Google Antigravity', 'Отправьте /swarm']) {
+    assert.equal(classifyEnglish({ value }), 'translated-text-with-known-name');
+    assert.equal(classifyEnglish({ value: value + ' unavailable' }), null);
+  }
+  const date = { tag: 'TIME', attribute: 'title', value: '8 дек. 2026 г., 13:04:06 GMT+3' };
+  assert.equal(classifyEnglish(date), 'translated-text-with-known-name');
+  assert.equal(classifyEnglish({ ...date, tag: 'SPAN' }), null);
+  assert.equal(classifyEnglish({ ...date, value: '8 дек. 2026 г., unknown GMT+3' }), null);
+});
+
+test('Google Antigravity is the exact name of the opened harness option', () => {
+  const name = { route: '/CMP/agents/example/configuration', tag: 'SPAN', surface: true,
+    context: 'adapter-option-name', adapterKey: 'antigravity_runtime', value: 'Google Antigravity' };
+  assert.equal(classifyEnglish(name), 'adapter-product-name');
+  assert.equal(classifyEnglish({ ...name, route: '/CMP/agents/example/runtime' }), 'adapter-product-name');
+  for (const change of [{ route: '/CMP/agents/example/overview' }, { tag: 'P' }, { attribute: 'title' },
+    { surface: false }, { context: undefined }, { adapterKey: 'different' },
+    { value: 'Google Antigravity is unavailable' }, { value: 'Choose Google Antigravity' }]) {
+    assert.equal(classifyEnglish({ ...name, ...change }), null);
+  }
 });
 
 test('literal URL examples and seeded actor names do not exempt other URLs or English verbs', () => {

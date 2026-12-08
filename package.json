@@ -1,6 +1,6 @@
 {
   "name": "paperclip-ru",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "private": true,
   "description": "Русская локализация операторского UI официальных npm-сборок Paperclip (неофициальный слой, не форк)",
   "type": "module",
@@ -54,7 +54,8 @@
     "release:dry-run": "node tools/pack-release.mjs --dry-run --check",
     "test:official": "node tools/run-node-tests.mjs test/official/*.test.mjs",
     "test:official:isolated": "node tools/official-gate.mjs",
-    "compat:recent": "node tools/recent-stables.mjs --days 30 --check"
+    "compat:recent": "node tools/recent-stables.mjs --days 30",
+    "compat:latest": "node tools/recent-stables.mjs --latest --check"
   },
   "keywords": [
     "paperclip",

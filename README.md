@@ -43,9 +43,13 @@ placeholders, aria-текст, системные сообщения UI, наз�
 | ОС | Windows и Linux; macOS — experimental |
 | Node для **этого инструмента** | 20+ |
 | Node для актуального Paperclip | 24.11+ (требование upstream, не этого репозитория) |
-| Paperclip | Все проверенные stable за последние 30 дней; точный список — в матрице совместимости. Canary/nightly/commit не поддерживаются. |
+| Paperclip | Актуальная stable из npm и ранее проверенные сборки указаны в матрице совместимости. Canary/nightly/commit не поддерживаются. |
 
 Матрица: [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md).
+
+Для Paperclip **2026.1207.0** нужен русификатор **v1.0.6** или новее.
+На официальной сборке проверено по 89 уникальных маршрутов с авторизацией
+в обоих режимах панелей.
 
 Для Paperclip **2026.1106.0** и **2026.1023.0** нужен русификатор **v1.0.5** или новее.
 Для Paperclip **2026.1012.0** и **2026.1005.0** нужен русификатор **v1.0.4** или новее.
@@ -63,7 +67,7 @@ Paperclip 2026.1001.0 поддерживается начиная с v1.0.3.
 2. Проверьте checksum (см. ниже).
 3. Распакуйте архив во временный bootstrap-каталог отдельно от конечной установки.
 4. В распакованном `paperclip-ru/` выполните `npm ci --omit=dev` по lockfile.
-5. Запустите `scripts/install.ps1 -Version 1.0.5 -SourceDir <distDir> -NonInteractive -Json` (POSIX: `scripts/install.sh --version 1.0.5 --source-dir <distDir> --non-interactive --json`). Скрипт проверит архив, установит инструмент в пользовательский каталог и выполнит doctor/dry-run/apply/verify. Полный сценарий и пути: [`AGENTS.md`](AGENTS.md).
+5. Запустите `scripts/install.ps1 -Version 1.0.6 -SourceDir <distDir> -NonInteractive -Json` (POSIX: `scripts/install.sh --version 1.0.6 --source-dir <distDir> --non-interactive --json`). Скрипт проверит архив, установит инструмент в пользовательский каталог и выполнит doctor/dry-run/apply/verify. Полный сценарий и пути: [`AGENTS.md`](AGENTS.md).
 
 Self-contained artifact в v1 не поставляется. Для офлайн-установки или явного
 выбора заранее проверенных файлов передайте каталог скачанных assets через
@@ -227,7 +231,7 @@ source tree.
 | Integration | Apply/revert, install/update/uninstall, journal, failpoints и final bytes. |
 | E2E fixture | Поведение overlay, редакторов, пользовательского текста, маршрутов и панелей. |
 | Official | То же на точной npm-сборке Paperclip и отдельной БД. |
-| Compatibility | Полный lifecycle всех stable-релизов в заявленном временном окне. |
+| Compatibility | Полный lifecycle и браузерная проверка актуальной stable из npm с авторизацией, в обоих режимах панелей. |
 
 Зелёный synthetic fixture не является доказательством совместимости с
 официальной сборкой. Финальный release принимается только после установки
@@ -236,12 +240,12 @@ source tree.
 ## Checksum релизного архива
 
 ```powershell
-Get-FileHash .\paperclip-ru-1.0.5.zip -Algorithm SHA256
+Get-FileHash .\paperclip-ru-1.0.6.zip -Algorithm SHA256
 # сравните с строкой в SHA256SUMS
 ```
 
 ```bash
-grep " paperclip-ru-1.0.5.tar.gz$" SHA256SUMS | sha256sum -c -
+grep " paperclip-ru-1.0.6.tar.gz$" SHA256SUMS | sha256sum -c -
 ```
 
 ## Как сообщить о новой английской строке

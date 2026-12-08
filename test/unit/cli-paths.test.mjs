@@ -7,7 +7,7 @@ import { candidateRoots } from "../../tools/lib/paths.mjs";
 import { planPatch } from "../../tools/lib/apply.mjs";
 import { loadDictionary } from "../../tools/lib/dictionary.mjs";
 import { buildManifest, normalizeManifest } from "../../tools/lib/manifest.mjs";
-import { patchIndexHtml, patchInstructionDirtyCompare, patchSkillOverviewNavigation, patchSubscriptionTokenLabels, INDEX_MARKER, OVERLAY_FILE } from "../../tools/lib/overlay.mjs";
+import { patchIndexHtml, patchInstructionDirtyCompare, patchSkillOverviewNavigation, patchSubscriptionTokenLabels, patchSecretCoverageCounts, patchContextualLabels, INDEX_MARKER, OVERLAY_FILE } from "../../tools/lib/overlay.mjs";
 import { assertInside, sha256 } from "../../tools/lib/fs-atomic.mjs";
 import os from "node:os";
 import path from "node:path";
@@ -177,6 +177,29 @@ test("subscription token captions keep the upstream amounts and formatter", () =
   assert.equal(planned.find(file => file.rel === "assets/costs.js").content, result);
   const other = source.replace("SubscriptionTokenUsage", "UnrelatedUsage");
   assert.equal(patchSubscriptionTokenLabels(other), other);
+});
+
+test("secret coverage uses both source counts without inflecting a separate React text node", () => {
+  const coverage = 'children:[o.configuredCount," of ",c," ",c===1?"member has":"members have"," added their value."]';
+  const disabled = 'children:[o.inactiveCount," ",o.inactiveCount===1?"value is":"values are"," turned off."]';
+  const compiled = patchSecretCoverageCounts(`[{${coverage}},{${disabled}}]`);
+  assert.equal(compiled, '[{children:["Своё значение есть у ",o.configuredCount," из ",c,"."]},{children:["Отключённых значений — ",o.inactiveCount,"."]}]');
+  assert.equal(patchSecretCoverageCounts(compiled), compiled);
+  assert.equal(patchSecretCoverageCounts(coverage.replace("o.configuredCount", "unrelated")), coverage.replace("o.configuredCount", "unrelated"));
+});
+
+test("task claim rows and the upload hint translate without changing other uses of Lease or Drop", () => {
+  const active = 'label:"Lease",wrap:!0,children:(0,s.jsxs)("span",{"data-testid":"issue-claim-lease"})';
+  const released = 'label:"Lease",children:(0,s.jsx)("span",{"data-testid":"issue-claim-lease"})';
+  for (const row of [active, released]) {
+    assert.equal(patchContextualLabels(row), row.replace('"Lease"', '"Удержание задачи"'));
+    const other = row.replace('issue-claim-lease', 'another-field');
+    assert.equal(patchContextualLabels(other), other);
+  }
+  const hint = 'children:["Drop ",canDropFile?"file":"image"," to upload"]';
+  assert.equal(patchContextualLabels(hint), 'children:["Перетащите ",canDropFile?"файл":"изображение"," для загрузки"]');
+  const badge = 'children:file.isEntryFile?"ROOT":`${file.size}b`';
+  assert.equal(patchContextualLabels(badge), badge.replace('"ROOT"', '"Основной"'));
 });
 
 test("assertInside блокирует выход по .. и symlink-цель вне корня", () => {

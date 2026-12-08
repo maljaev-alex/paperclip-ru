@@ -11,6 +11,6 @@
 | `fixture-fingerprint.test.mjs` | Стабильность синтетического fingerprint. |
 | `fs-atomic.test.mjs` | Атомарную замену, mode и Windows sharing retry. |
 | `overlay-lint.test.mjs` | Состав overlay и read-only lint. |
-| `recent-stables.test.mjs` | Расчёт 30-дневного окна stable-релизов. |
+| `recent-stables.test.mjs` | Выбор актуальной stable из npm, сверка отпечатков и отчёт о недавних публикациях. |
 | `repository-layout.test.mjs` | README в каждом versioned-каталоге и отсутствие старых отчётов. |
 | `strings.test.mjs` | AST-границы переводимых строк и защиту ключей/кода. |

@@ -22,7 +22,7 @@
 
 Состав `dist/`:
 
-- `paperclip-ru-1.0.5.zip` и `paperclip-ru-1.0.5.tar.gz`: одинаковый корень
+- `paperclip-ru-1.0.6.zip` и `paperclip-ru-1.0.6.tar.gz`: одинаковый корень
   `paperclip-ru/` и полный разрешённый tracked snapshot: runtime, словари,
   bootstrap, инструменты разработки, тесты, fixtures, документация, CI и lockfile;
 - `release-manifest.json`: commit, версия, политика совместимости, payload и hashes;
@@ -51,8 +51,9 @@ baseline не входят.
 `release.yml` запускается по тегу `v<package.version>` или вручную для проверки.
 Несовпадение тега и версии блокирует сборку. Workflow проверяет unit, integration
 на окончательных архивах, fixture e2e, настоящий Paperclip с отдельной БД, SVG,
-секреты и checksums. Затем он прогоняет все stable-сборки из 30-дневного окна в
-двух режимах панелей. После успеха загружает те же файлы в **draft** GitHub Release.
+секреты и checksums. Затем он запускает актуальную stable-сборку из npm с
+авторизацией в двух режимах панелей. Проверяются точные байты релизного
+архива и побайтовый откат. После успеха те же файлы загружаются в **draft** GitHub Release.
 Ручной `workflow_dispatch` по умолчанию работает как dry-run; публикация draft
 вручную возможна только при запуске на теге с `dry_run=false`.
 Аттестации/SBOM в v1 не заявляются.
@@ -81,8 +82,8 @@ git pull --ff-only
 git status --short
 npm run release:dry-run
 # При успешных проверках и чистом дереве:
-git tag -a v1.0.5 -m "paperclip-ru 1.0.5"
-git push origin v1.0.5
+git tag -a v1.0.6 -m "paperclip-ru 1.0.6"
+git push origin v1.0.6
 ```
 
 4. Дождаться успешного workflow `release` на теге. Он заново собирает и проверяет

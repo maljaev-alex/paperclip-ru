@@ -34,6 +34,16 @@ export async function waitForRouteContent(page, { timeout = 15000, requireRouteT
   }, requireRouteTitle, { timeout });
 }
 
+export async function ensureBoardView(page, { timeout = 15000 } = {}) {
+  const main = page.locator('main');
+  const toggle = main.getByRole('button', { name: /^(?:Доска|Board view)$/ })
+    .and(main.locator('button[aria-pressed]'));
+  await toggle.waitFor({ state: 'visible', timeout });
+  if (await toggle.getAttribute('aria-pressed') !== 'true') await toggle.click({ timeout });
+  await toggle.and(main.locator('button[aria-pressed="true"]')).waitFor({ state: 'visible', timeout });
+  await main.locator('[role="button"].cursor-grab').filter({ visible: true }).first().waitFor({ state: 'visible', timeout });
+}
+
 // Runs in the browser; exported so the audit's DOM boundaries are regression-tested.
 export function readRouteAuditState() {
   const visible = (el) => el && el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0;
@@ -55,6 +65,15 @@ export function readRouteAuditState() {
   const auditEntity = auditRow + ' > div.text-foreground > span.text-muted-foreground + span.text-muted-foreground:last-child';
   const dataContext = (el, attribute) => {
     const app = el.closest('[role="listitem"][data-app-slug]');
+    if (app?.matches('[data-connected="true"],[data-connected="false"]') && attribute !== 'placeholder') {
+      const title = app.querySelector(':scope > div > h3 > button[type="button"][title]');
+      const appName = title?.textContent.trim();
+      if (appName && appName === title.getAttribute('title').trim()) return {
+        context: el === title && (!attribute || attribute === 'title') ? 'app-marketplace-name' : 'app-marketplace-chrome',
+        appName,
+        appSlug: app.getAttribute('data-app-slug'),
+      };
+    }
     if (app && (!attribute || attribute === 'aria-label')) {
       const title = app.querySelector('h2.text-sm.font-semibold.text-foreground');
       if (title) return {
@@ -67,6 +86,10 @@ export function readRouteAuditState() {
       return { context: 'agent-identity-key' };
     }
     if (!attribute && el.matches('section[aria-labelledby="agent-skills-heading"] [data-slot="badge"]')) {
+      return { context: 'assigned-skill-badge' };
+    }
+    if (!attribute && el.matches('span.inline-flex.rounded-md[class~="bg-(--agent-detail-tile-chip)"]')
+        && el.closest('section[data-agent-tile]:is([aria-label="Skills"],[aria-label="Навыки"])')) {
       return { context: 'assigned-skill-badge' };
     }
     if (!attribute && el.matches('section button.flex.w-full.items-center.gap-3.px-3[class~="py-2.5"]'
@@ -146,7 +169,10 @@ export async function generateRouteMatrix({ output, serverDir, baseUrl, companyP
     page.on("dialog", async (d) => { errors.push({ route: currentRoute, type: "unexpected-dialog", message: d.message() }); await d.dismiss(); });
     // A one-page fixture proves one route. Only the official application can
     // supply evidence for the complete public route inventory.
-    const routes = synthetic ? ["/CMP/dashboard"] : [...officialBaseRoutes(requiredRoutes(), version).map((r) => r.replace("/CMP/", `/${companyPrefix}/`)), ...extraRoutes];
+    const routes = synthetic ? ["/CMP/dashboard"] : [...new Set([
+      ...officialBaseRoutes(requiredRoutes(), version).map((r) => r.replace("/CMP/", `/${companyPrefix}/`)),
+      ...extraRoutes,
+    ])];
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Network.enable');
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
@@ -178,8 +204,13 @@ export async function generateRouteMatrix({ output, serverDir, baseUrl, companyP
             const skillPicker = el.matches('span.truncate') && el.parentElement?.matches('span.flex.min-w-0.flex-col')
               && el.closest('[role="option"]') && Array.from(el.parentElement.children).some(sibling => sibling !== el
                 && sibling.matches('span.truncate') && sibling.textContent.trim() === value);
+            const adapterOption = el.matches('span:not([class])')
+              && el.parentElement?.matches('span.inline-flex.items-center[class~="gap-1.5"]')
+              && el.previousElementSibling?.matches('span[aria-hidden="true"].inline-flex.shrink-0')
+              && el.closest('[role="listbox"] > button[role="option"][data-value]');
             text.push({ value, tag: el.tagName, className: el.className, surface: true,
-              ...(skillPicker ? { context: 'skill-picker-identifier' } : {}) });
+              ...(skillPicker ? { context: 'skill-picker-identifier' } : {}),
+              ...(adapterOption ? { context: 'adapter-option-name', adapterKey: adapterOption.getAttribute('data-value') } : {}) });
           }
         }
         for (const el of surface.querySelectorAll('[placeholder],[aria-label],[title]')) {
@@ -230,18 +261,19 @@ export async function generateRouteMatrix({ output, serverDir, baseUrl, companyP
       await page.setViewportSize(viewports[0]);
       await page.goto(`${baseUrl}${route}`, { waitUntil: "networkidle", timeout: 45000 });
       await waitForRouteContent(page, { requireRouteTitle: !synthetic });
-      const board = !synthetic && new URL(`${baseUrl}${route}`).searchParams.get('view') === 'board';
-      if (board) {
-        await page.getByRole('button', { name: 'Доска', exact: true }).click();
-        await page.locator('main [role="button"].cursor-grab').first().waitFor();
-      }
+      const requested = new URL(route, baseUrl);
+      // Coordinator selects a personal view from the URL. Its All view then
+      // exposes the same board toggle that older task lists expose directly.
+      const board = !synthetic && requested.pathname === `/${companyPrefix}/issues`
+        && ['all', 'board'].includes(requested.searchParams.get('view'));
+      if (board) await ensureBoardView(page);
       const state = await readState();
       if (state.lang !== 'ru' || state.hookFailures.length) runtimeLeaks.push({ route, reason: 'overlay-initialization', details: state.hookFailures });
       if (synthetic && (!state.heading.includes('Обзор') || !/агенту/.test(state.placeholder || ''))) runtimeLeaks.push({ route, reason: 'fixture-heading-placeholder' });
       if (!synthetic && /Page not found|Страница не найдена/.test(state.body)) runtimeLeaks.push({ route, reason: 'unresolved-route' });
       if (!synthetic && !/[\u0400-\u04ff]/.test(state.title)) runtimeLeaks.push({ route, reason: 'document-title', value: state.title });
       const resolvedUrl = page.url();
-      const resolved = new URL(resolvedUrl).pathname;
+      const { pathname: resolved, search: finalSearch } = new URL(resolvedUrl);
       if (resolved !== route.split('?')[0]) dynamicOrUnverifiable.push({ route, finalPath: resolved, reason: 'official-router-redirect-or-disabled-feature' });
       auditCandidates(state, route, viewports[0]);
       candidates.push(...state.candidates.map((c) => ({ route, ...c })));
@@ -254,8 +286,14 @@ export async function generateRouteMatrix({ output, serverDir, baseUrl, companyP
         if (page.url() !== resolvedUrl) await page.goto(resolvedUrl, { waitUntil: 'networkidle', timeout: 45000 });
         await page.reload({ waitUntil: 'networkidle', timeout: 45000 });
         await waitForRouteContent(page, { requireRouteTitle: !synthetic });
+        if (board) {
+          try {
+            await ensureBoardView(page);
+          } catch (error) {
+            runtimeLeaks.push({ route, reason: 'board-not-rendered', viewport, details: error.message });
+          }
+        }
         auditCandidates(await readState(), route, viewport);
-        if (board && await page.locator('main [role="button"].cursor-grab').count() === 0) runtimeLeaks.push({ route, reason: 'board-not-rendered', viewport });
         const reload = await page.evaluate(() => ({ lang: document.documentElement.lang, title: document.title, overflow: document.documentElement.scrollWidth - innerWidth, hooks: window.__paperclipRu?.diagnostics.hookFailures }));
         if (reload.lang !== 'ru' || !Array.isArray(reload.hooks) || reload.hooks.length) runtimeLeaks.push({ route, reason: 'hard-reload-initialization', viewport });
         if (reload.overflow > 1) runtimeLeaks.push({ route, reason: 'horizontal-overflow', viewport, pixels: reload.overflow });
@@ -267,7 +305,7 @@ export async function generateRouteMatrix({ output, serverDir, baseUrl, companyP
         await page.screenshot({ path: path.join(screenshotsDir, `${route.split('/').pop()}.png`) });
       }
       const surfacesSampled = surfaceProbes.filter((p) => p.route === route).reduce((sum, p) => sum + p.surfacesSampled, 0);
-      visited.push({ route, finalPath: resolved, lang: state.lang, title: state.title, heading: state.heading, visibleTextSha256: sha(state.body), renders, surfacesSampled });
+      visited.push({ route, finalPath: resolved, finalSearch, lang: state.lang, title: state.title, heading: state.heading, visibleTextSha256: sha(state.body), renders, surfacesSampled });
     }
     const matrix = { schema: "paperclip-ru-route-matrix/v1", provenance: { generator: "tools/generate-route-matrix.mjs", seed: "tools/routes.json", fixture: synthetic ? "single-dashboard-fixture" : "official-running-server", synthetic, deploymentMode: officialAuthenticated() ? 'authenticated' : 'local_trusted', activityActors, browser: browser.version(), transientSurfaces: "selects, menus, popovers and tooltips are opened and sampled per route" }, timestamp: new Date().toISOString(), paperclipVersion: version, routes: visited, errors, runtimeLeaks, candidates,
       allowedEnglish, dynamicOrUnverifiable: synthetic ? [{ reason: "The remaining routes require the official running application" }] : dynamicOrUnverifiable, surfaceProbes };

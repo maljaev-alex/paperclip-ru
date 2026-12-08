@@ -233,8 +233,19 @@ test('official assistant setup and consent preserve upstream behavior and user c
           : 'Revoke ' + identity.name + (namedIdentities ? '' : ' connection');
         await connectedAssistants.getByRole('button', { name: revokeLabel, exact: true }).waitFor({ state: 'visible' });
         await check('assistant-setup-connected', { identity, revokeLabel });
-        await page.goto(`${baseUrl}/${seed.company.issuePrefix}/apps`, { waitUntil: 'networkidle' });
-        assert.ok((await page.locator('[data-app-slug="assistant-connection"]').innerText()).includes(identity.name), 'The gallery preserves connected client names');
+        const gallery = stableAtLeast(version, '2026.1207.0') ? 'apps?source=installed' : 'apps';
+        await page.goto(`${baseUrl}/${seed.company.issuePrefix}/${gallery}`, { waitUntil: 'networkidle' });
+        const assistantTile = page.locator('[data-app-slug="assistant-connection"]');
+        if (stableAtLeast(version, '2026.1207.0')) {
+          // The marketplace tile shows connection status. Names are on its detail page.
+          await assistantTile.getByText(translated ? 'Подключено' : 'Connected', { exact: true }).waitFor({ state: 'attached' });
+          assert.equal(await assistantTile.getAttribute('data-connected'), 'true');
+          await assistantTile.getByRole('heading').getByRole('button').click();
+          await setupIdentity.first().waitFor({ state: 'visible' });
+          assert.equal(await setupIdentity.first().textContent(), identity.name);
+        } else {
+          assert.ok((await assistantTile.innerText()).includes(identity.name), 'The gallery preserves connected client names');
+        }
         await page.goto(`${baseUrl}/assistant-connections`, { waitUntil: 'networkidle' });
         const revokedResponse = page.waitForResponse(response => response.request().method() === 'DELETE'
           && new URL(response.url()).pathname === `/api/mcp/connections/${grant.id}`);
