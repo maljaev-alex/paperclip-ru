@@ -59,16 +59,25 @@ try {
   else await execute('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: root, env: npmEnv, label: 'runtime-install' });
   server = path.join(root, 'node_modules/@paperclipai/server');
   before = treeInventory(path.join(server, 'ui-dist'));
+  const manifestPath = path.join(server, 'ui-dist/.paperclip-ru/manifest.json');
+  const panelMode = process.env.PAPERCLIP_RU_PANEL_RESIZE || 'default';
+  const panelResize = !/^(0|false)$/i.test(panelMode);
+  const applyFlags = panelResize ? (/^(1|true)$/i.test(panelMode) ? ['--with-panel-resize'] : []) : ['--without-panel-resize'];
+  const readManifest = () => JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   if (process.env.PAPERCLIP_RU_DIST_DIR) {
     const dest = path.join(root, 'tool');
-    await execute(process.execPath, [activeCli, 'install', '--json', '--source-dir', path.resolve(process.env.PAPERCLIP_RU_DIST_DIR), '--install-dir', dest, '--server-dir', server], { label: 'artifact-install' });
+    await execute(process.execPath, [activeCli, 'install', ...applyFlags, '--json', '--source-dir', path.resolve(process.env.PAPERCLIP_RU_DIST_DIR), '--install-dir', dest, '--server-dir', server], { label: 'artifact-install' });
+    if (readManifest().features.includes('panel-resize') !== panelResize) {
+      throw new Error(`Fresh artifact install must set panelResize=${panelResize}`);
+    }
     activeCli = path.join(dest, 'tools/paperclip-ru.mjs');
+  } else if (!panelResize) {
+    // Keep the fresh default covered in the required CI job before opting out.
+    await execute(process.execPath, [activeCli, 'apply', '--json', '--server-dir', server], { label: 'apply-fresh-default' });
+    if (!readManifest().features.includes('panel-resize')) {
+      throw new Error('Fresh apply must enable panel resize by default');
+    }
   }
-  // The optional panel module changes what the browser tests may assert, so the
-  // gate runs it explicitly instead of only ever exercising the default mode.
-  const panelResize = /^(1|true)$/i.test(process.env.PAPERCLIP_RU_PANEL_RESIZE || '');
-  const applyFlags = panelResize ? ['--with-panel-resize'] : [];
-  const expectedFeatures = panelResize ? ['translation', 'panel-resize'] : ['translation'];
   for (const [label, args] of [['doctor', ['doctor']], ['apply-dry-run', ['apply', '--dry-run', ...applyFlags]], ['apply', ['apply', ...applyFlags]], ['verify', ['verify']], ['apply-idempotent', ['apply']]]) {
     await execute(process.execPath, [activeCli, ...args, '--json', '--server-dir', server], { label });
     const result = JSON.parse(fs.readFileSync(path.join(output, `${label}.log`), 'utf8'));
@@ -79,7 +88,8 @@ try {
       throw new Error(`${label} reported panelResize=${result.details?.panelResize}, expected ${panelResize}`);
     }
   }
-  const appliedManifest = JSON.parse(fs.readFileSync(path.join(server, 'ui-dist/.paperclip-ru/manifest.json'), 'utf8'));
+  const expectedFeatures = panelResize ? ['translation', 'panel-resize'] : ['translation'];
+  const appliedManifest = readManifest();
   if ([...appliedManifest.features].sort().join(',') !== [...expectedFeatures].sort().join(',')) {
     throw new Error(`manifest features ${JSON.stringify(appliedManifest.features)} != ${JSON.stringify(expectedFeatures)}`);
   }

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   EXIT,
+  FEATURE_PANEL_RESIZE,
   INDEX_MARKER,
   NEXT_ACTION,
   OVERLAY_FILE,
@@ -429,9 +430,10 @@ export function runApply(opts) {
     manifestInspection = { status: "valid", manifest: proven, reason: "migrated-v2" };
   }
 
-  // Omission preserves a previous explicit opt-in. A clean install stays off;
-  // only an explicit false (--without-panel-resize) disables an existing choice.
-  const panelResize = opts.panelResize ?? (manifestInspection.manifest?.features?.includes("panel-resize") === true);
+  // A missing manifest means a first application. A valid translation-only
+  // manifest is a saved decision to keep the panels at their original width.
+  const savedPanelResize = manifestInspection.manifest?.features.includes(FEATURE_PANEL_RESIZE);
+  const panelResize = opts.panelResize ?? savedPanelResize ?? true;
   const classified = classifyState({
     server,
     manifestInspection,
@@ -487,7 +489,6 @@ export function runApply(opts) {
   if (classified.versionChanged) {
     warnings.push(`Paperclip обновлён (${manifestInspection.manifest?.serverVersion} -> ${server.version}). Старый baseline не используется как оригинал новой версии.`);
   }
-  if (panelResize) warnings.push("Опциональный модуль изменения ширины панелей включён.");
 
   const requestedFeatures = featureList(panelResize);
   // Derive this source capability from both original and already-patched JS;

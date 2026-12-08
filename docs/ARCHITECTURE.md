@@ -10,7 +10,7 @@
 3. **AST patch** (`tools/lib/strings.mjs`) — только display-safe позиции. Блокируются object keys, comparisons, switch, selectors, storage keys, semantic keys, import, tagged templates, `systemPrompt`.
 4. **Runtime overlay** (`tools/lib/overlay.mjs`) — DOM setters после attach; `createTextNode` не перехватывается. Редакторы (textarea, contenteditable, Lexical, MDX, CodeMirror, Monaco, Shiki, Prism) пропускаются, кроме placeholder-chrome композера задачи.
 5. **Manifest / baseline / rollback** (`tools/lib/apply.mjs`, `manifest.mjs`, `journal.mjs`) — schema `paperclip-ru-manifest/v3`, durable journal и recovery snapshots до первой mutation, post-commit verify, fail-closed revert.
-6. **Optional UI** (`tools/lib/panels.mjs`) — resize панелей, выключен на чистой установке; повторное применение сохраняет выбор из манифеста. Ошибка модуля не ломает перевод.
+6. **Изменение ширины панелей** (`tools/lib/panels.mjs`) включено по умолчанию с v1.0.7. Повторное применение сохраняет выбранный режим из манифеста. Ошибка модуля изолирована от перевода.
 
 ## Provenance переводов
 

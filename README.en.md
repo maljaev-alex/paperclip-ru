@@ -32,7 +32,7 @@ CSS classes, storage keys, brands and model names.
 See the [compatibility matrix](docs/COMPATIBILITY.md) for exact versions and test scope.
 
 Paperclip **2026.1207.0** requires **paperclip-ru v1.0.6** or later.
-The official build passed 89 distinct authenticated routes in each panel mode.
+With v1.0.6, the official build passed 89 distinct authenticated routes in each panel mode.
 
 Paperclip **2026.1106.0** and **2026.1023.0** require **paperclip-ru v1.0.5** or later.
 Paperclip **2026.1012.0** and **2026.1005.0** require **paperclip-ru v1.0.4** or later.
@@ -54,18 +54,18 @@ for these September versions.
 Windows PowerShell:
 
 ```powershell
-Get-FileHash .\paperclip-ru-1.0.6.zip -Algorithm SHA256
+Get-FileHash .\paperclip-ru-1.0.7.zip -Algorithm SHA256
 # Compare with the matching line in SHA256SUMS before extraction.
 # Run from the verified bootstrap directory:
-.\scripts\install.ps1 -Version 1.0.6 -SourceDir "<distDir>" -NonInteractive -Json -ServerDir "<serverDir>"
+.\scripts\install.ps1 -Version 1.0.7 -SourceDir "<distDir>" -NonInteractive -Json -ServerDir "<serverDir>"
 ```
 
 POSIX:
 
 ```bash
-grep " paperclip-ru-1.0.6.tar.gz$" SHA256SUMS | sha256sum -c -
+grep " paperclip-ru-1.0.7.tar.gz$" SHA256SUMS | sha256sum -c -
 # Run from the verified bootstrap directory:
-./scripts/install.sh --version 1.0.6 --source-dir "$dist_dir" --non-interactive --json --server-dir "$server_dir"
+./scripts/install.sh --version 1.0.7 --source-dir "$dist_dir" --non-interactive --json --server-dir "$server_dir"
 ```
 
 The default installation is `%LOCALAPPDATA%\paperclip-ru` on Windows and
@@ -127,10 +127,14 @@ translation chunks, review reports and previous builds are deliberately absent.
 | `update [--release-version <version>] [--source-dir <path>]` | Update with automatic transaction rollback |
 | `uninstall [--install-dir <path>]` | Revert and remove an owned installation |
 
-`--server-dir` overrides `PAPERCLIP_SERVER_DIR` and autodiscovery. Panel resizing
-is optional and off on a clean installation; enable it with `--with-panel-resize`.
-Subsequent `apply` / `reapply` commands preserve the choice in the manifest when
-neither flag is supplied. Use `--without-panel-resize` to disable it explicitly.
+`--server-dir` overrides `PAPERCLIP_SERVER_DIR` and autodiscovery. As of v1.0.7,
+panel resizing is enabled by default on clean installations. To opt out during
+installation, pass `-WithoutPanelResize` to `install.ps1` or
+`--without-panel-resize` to `install.sh`. Tool updates and `apply` / `reapply`
+preserve the mode recorded in a valid manifest when neither flag is supplied.
+Use `apply --without-panel-resize` to disable resizing or
+`apply --with-panel-resize` to enable it again. If a Paperclip upgrade replaces
+`ui-dist` and its manifest, use `reapply --without-panel-resize` to keep resizing off.
 
 Exit codes: 0 success, 1 execution error, 2 invalid arguments, 3 Paperclip not
 found, 4 unsupported build, 5 hash conflict, 6 insufficient permissions.

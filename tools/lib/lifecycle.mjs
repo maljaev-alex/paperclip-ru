@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
-import { ARCHIVE_ROOT, EXIT, INSTALL_MARKER, NEXT_ACTION, STATE, TOOL_NAME, TOOL_VERSION } from "./constants.mjs";
+import { ARCHIVE_ROOT, EXIT, FEATURE_PANEL_RESIZE, INSTALL_MARKER, NEXT_ACTION, STATE, TOOL_NAME, TOOL_VERSION } from "./constants.mjs";
 import { ToolError, assertInside, atomicWriteFile, ensureDir, hashFile, sha256 } from "./fs-atomic.mjs";
 import { assertSafeInstallDir, defaultInstallDir } from "./safe-install-path.mjs";
 import { repositorySlug } from "./release-config.mjs";
@@ -379,8 +379,7 @@ export function runInstalledCli(installDir, args, { serverDir } = {}) {
   };
 }
 
-function runApplyChain({ installDir, serverDir, panelResize = false }) {
-  const featureFlags = panelResize ? ["--with-panel-resize"] : [];
+function runApplyChain({ installDir, serverDir, featureFlags }) {
   const doctor = runInstalledCli(installDir, ["doctor", "--json"], { serverDir });
   if (!doctor.ok) return { doctor, dryApply: null, apply: null, verify: null };
   const dryApply = runInstalledCli(installDir, ["apply", "--dry-run", "--json", ...featureFlags], { serverDir });
@@ -625,9 +624,12 @@ export async function runInstall(opts) {
     assertSafeInstallDir(installDir, { serverDir });
     const preRoot = fs.existsSync(installDir) ? installDir : source;
     const preState = inspectPreState(preRoot, serverDir, { replacementRoot: preRoot !== source ? source : null });
-    const panelResize = (preState.replacementProof || preState).status.result?.details?.manifest?.features?.includes("panel-resize") === true;
+    const previousManifest = (preState.replacementProof || preState).status.result?.details?.manifest;
+    const panelResize = opts.panelResize ?? previousManifest?.features?.includes(FEATURE_PANEL_RESIZE);
+    // With no recorded or explicit choice, let the selected release apply its own default.
+    const featureFlags = panelResize == null ? [] : [panelResize ? "--with-panel-resize" : "--without-panel-resize"];
     const installedVersion = fs.existsSync(installDir) ? readOwnershipMarker(installDir).toolVersion : null;
-    const preflight = runInstalledCli(source, ["apply", "--dry-run", "--json", ...(panelResize ? ["--with-panel-resize"] : [])], { serverDir });
+    const preflight = runInstalledCli(source, ["apply", "--dry-run", "--json", ...featureFlags], { serverDir });
     if (!preflight.ok) throw new ToolError("staged CLI dry-run failed", { exitCode: preflight.exitCode || EXIT.ERROR, result: preflight.result });
     writeOwnershipMarker(source, { toolVersion: version });
     const plannedUiHashes = Object.fromEntries((preflight.result.files || []).map((file) => [file.file, file.toHash]));
@@ -642,7 +644,7 @@ export async function runInstall(opts) {
     tx.journal.activatedInventory = snapshotInventory(stageRoot);
     if (fs.existsSync(installDir)) tx.step("rename-install-to-prev", () => fs.renameSync(installDir, `${installDir}.prev`));
     tx.step("rename-stage-to-install", () => fs.renameSync(stageRoot, installDir));
-    const chain = tx.step("installed-cli-chain", () => runApplyChain({ installDir, serverDir, panelResize }));
+    const chain = tx.step("installed-cli-chain", () => runApplyChain({ installDir, serverDir, featureFlags }));
     children = chainChild(chain);
     const failed = [chain.doctor, chain.dryApply, chain.apply, chain.verify].find((s) => !s?.ok);
     if (failed || !chain.verify?.ok || chain.verify.result.stateAfter !== STATE.APPLIED_CURRENT) {

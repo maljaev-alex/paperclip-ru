@@ -1,6 +1,6 @@
 {
   "schema": "paperclip-ru-compat/v1",
-  "toolVersion": "1.0.6",
+  "toolVersion": "1.0.7",
   "toolNode": ">=20",
   "paperclipNode": ">=24.11.0",
   "currentStable": "2026.1207.0",

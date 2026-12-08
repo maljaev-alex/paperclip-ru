@@ -88,7 +88,7 @@ test('official operator routes, reloads, responsive layout and composer', async 
       await page.getByRole('tab', { name: 'Обзор', selected: true }).waitFor();
     }
     if (!/^(1|true)$/i.test(process.env.PAPERCLIP_RU_PANEL_RESIZE || '')) {
-      assert.equal(await page.locator('.pc-ru-resize-handle,[data-pc-ru-panel]').count(), 0, 'Panel resize must stay opt-in');
+      assert.equal(await page.locator('.pc-ru-resize-handle,[data-pc-ru-panel]').count(), 0, 'Explicitly disabled panel resize must leave no DOM hooks');
     }
   } finally { await browser.close(); }
   const unexpectedErrors = matrix.errors.filter((error) => !(matrix.paperclipVersion === '2026.817.0'
