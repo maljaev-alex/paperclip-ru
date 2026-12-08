@@ -450,6 +450,7 @@
   {"pattern":"^Connector$","replace":"Коннектор","scope":"plugin-kind"},
   {"pattern":"^Connector · (.{1,100})$","replace":"Коннектор · {t:1}","scope":"plugin-kind"},
   {"pattern":"^Why me\\? ([А-Яа-яЁё].{0,240})$","replace":"Почему я? $1","scope":"attr"},
+  {"pattern":"^asset created$","replace":"добавил файл","scope":"audit-verb"},
   {"pattern":"^workspace preferences updated$","replace":"обновил настройки рабочей области","scope":"audit-verb"},
   {"pattern":"^user preference$","replace":"настройки пользователя","scope":"audit-entity"},
   {"pattern":"^budget policy$","replace":"правило бюджета","scope":"audit-entity"},

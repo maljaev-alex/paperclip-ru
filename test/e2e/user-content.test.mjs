@@ -706,6 +706,20 @@ test('activity actor names remain data while source fallbacks and adjacent verbs
     assert.equal(await page.locator('#actor-line').getAttribute('title'), 'Dashboard \u0441\u043e\u0437\u0434\u0430\u043d\u043e');
   }
   await page.evaluate(() => {
+    document.querySelector('#actor-name').textContent = 'asset created';
+    document.querySelector('#actor-verb').textContent = 'asset created';
+    document.querySelector('#actor-line').setAttribute('title', 'asset created asset created');
+    document.body.insertAdjacentHTML('beforeend',
+      '<a href="/CMP/issues/CMP-1"><span id="asset-task-title" class="line-clamp-2 text-sm">asset created</span></a>');
+    window.__paperclipRu.resweep();
+  });
+  const fileAdded = '\u0434\u043e\u0431\u0430\u0432\u0438\u043b \u0444\u0430\u0439\u043b';
+  assert.equal(await page.locator('#actor-verb').innerText(), fileAdded);
+  assert.equal(await page.locator('#actor-line').getAttribute('title'), `asset created ${fileAdded}`);
+  assert.equal(await page.locator('#actor-name').innerText(), 'asset created');
+  assert.equal(await page.locator('#asset-task-title').innerText(), 'asset created');
+
+  await page.evaluate(() => {
     document.body.innerHTML = '<div><span class="max-w-1/2 shrink-0 truncate" title="Board created"><span id="ordinary-label">Board</span> <span class="text-muted-foreground">created</span></span></div>';
     window.__paperclipRu.resweep();
   });
